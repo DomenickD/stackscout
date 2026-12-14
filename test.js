@@ -1,0 +1,224 @@
+// Test suite for StackScout. Run with `node test.js` (no dependencies).
+//
+// Two modes:
+//  - Local/CI (default): unit-tests calc.js directly, then spawns its own
+//    server.js on an ephemeral port and runs integration tests against it.
+//    This is what GitHub Actions and `npm test` use -- no production
+//    server required.
+//  - Production monitor: `node test.js <SITE_URL> [--log]` (or SITE_URL env
+//    var) skips spawning a server and runs a smaller set of checks against
+//    the given URL instead. Used by monitor.ps1.
+const { test, before, after } = require('node:test')
+const assert = require('node:assert/strict')
+const { spawn } = require('node:child_process')
+const { once } = require('node:events')
+const path = require('node:path')
+const fs = require('node:fs')
+const calc = require('./calc.js')
+
+const target = (process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : null) || process.env.SITE_URL
+
+async function waitForHealth (base, timeoutMs = 8000) {
+ const deadline = Date.now() + timeoutMs
+ while (Date.now() < deadline) {
+  try {
+   const r = await fetch(base + '/health')
+   if (r.status === 200) return
+  } catch { /* server not up yet */ }
+  await new Promise(r => setTimeout(r, 100))
+ }
+ throw new Error('Server did not become healthy in time')
+}
+
+// ---------- calc.js unit tests (always run, no server needed) ----------
+
+test('no-parity storage calculation uses full combined capacity', () => {
+ assert.equal(calc.driveCount(48, 16, 0), 3)
+ assert.equal(calc.usableCapacity(3, 16, 0), 48)
+})
+
+test('RAID 5 enforces a 3-drive minimum even for a tiny target', () => {
+ assert.equal(calc.driveCount(1, 24, 1), 3)
+ assert.equal(calc.driveCount(48, 24, 1), 3)
+ assert.equal(calc.usableCapacity(3, 24, 1), 48)
+})
+
+test('RAID 6 enforces a 4-drive minimum even for a tiny target', () => {
+ assert.equal(calc.driveCount(1, 24, 2), 4)
+ assert.equal(calc.usableCapacity(4, 24, 2), 48)
+})
+
+test('insufficient drive bays marks the option as not fitting', () => {
+ const option = calc.evaluateOption(16, { target: 48, bays: 2, parity: 1, price: 160 })
+ assert.equal(option.count, 4)
+ assert.equal(option.fits, false)
+ assert.equal(option.eligible, false)
+})
+
+test('invalid prices are rejected and excluded from eligibility', () => {
+ assert.equal(calc.isValidPrice(0), false)
+ assert.equal(calc.isValidPrice(-5), false)
+ assert.equal(calc.isValidPrice(NaN), false)
+ assert.equal(calc.isValidPrice(199.99), true)
+ const option = calc.evaluateOption(16, { target: 48, bays: 6, parity: 1, price: 0 })
+ assert.equal(option.priced, false)
+ assert.equal(option.eligible, false)
+})
+
+test('invalid capacity (storage target) values are rejected', () => {
+ assert.equal(calc.isValidTarget(0), false)
+ assert.equal(calc.isValidTarget(289), false)
+ assert.equal(calc.isValidTarget(NaN), false)
+ assert.equal(calc.isValidTarget(1), true)
+ assert.equal(calc.isValidTarget(288), true)
+})
+
+test('cheapest configuration selection picks lowest total, then fewest drives', () => {
+ const options = [
+  { total: 640, count: 4, eligible: true, label: 'four-16s' },
+  { total: 630, count: 3, eligible: true, label: 'three-24s' },
+  { total: 10, count: 1, eligible: false, label: 'too-cheap-but-ineligible' }
+ ]
+ assert.equal(calc.pickCheapest(options).label, 'three-24s')
+
+ const tied = [
+  { total: 500, count: 4, eligible: true, label: 'more-drives' },
+  { total: 500, count: 3, eligible: true, label: 'fewer-drives' }
+ ]
+ assert.equal(calc.pickCheapest(tied).label, 'fewer-drives')
+
+ assert.equal(calc.pickCheapest([{ total: 1, count: 1, eligible: false }]), null)
+})
+
+test('price reset functionality restores the documented default prices', () => {
+ assert.deepEqual(calc.DEFAULT_PRICES, { 12: 115, 16: 160, 18: 175, 20: 195, 22: 205, 24: 210 })
+ assert.deepEqual(calc.SIZES, [12, 16, 18, 20, 22, 24])
+})
+
+// ---------- integration tests ----------
+
+if (target) {
+ // Production monitor mode.
+ const base = target.replace(/\/$/, '')
+
+ test('[prod] health endpoint returns ok', async () => {
+  const r = await fetch(base + '/health', { signal: AbortSignal.timeout(10000) })
+  assert.equal(r.status, 200)
+  assert.equal(await r.text(), 'ok')
+ })
+
+ test('[prod] homepage is reachable and serves the calculator', async () => {
+  const r = await fetch(base + '/', { signal: AbortSignal.timeout(10000) })
+  assert.equal(r.status, 200)
+  assert.match(await r.text(), /NAS drive calculator/)
+ })
+
+ test('[prod] affiliate link configuration is readable', async () => {
+  const r = await fetch(base + '/links.json', { signal: AbortSignal.timeout(10000) })
+  assert.equal(r.status, 200)
+  const links = await r.json()
+  report('Site healthy.', Object.keys(links).length, 'configured affiliate links. Attribution requires manual verification.')
+ })
+
+ test('[prod] missing route returns 404', async () => {
+  const r = await fetch(base + '/this-route-does-not-exist', { signal: AbortSignal.timeout(10000) })
+  assert.equal(r.status, 404)
+ })
+} else {
+ // Local/CI mode: spawn our own server.js instance.
+ let child
+ let base
+
+ before(async () => {
+  const port = 3100 + Math.floor(Math.random() * 2000)
+  base = `http://127.0.0.1:${port}`
+  child = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
+   cwd: __dirname,
+   env: {
+    ...process.env,
+    PORT: String(port),
+    EBAY_16: 'https://www.ebay.com/sch/i.html?_nkw=16TB+NAS+HDD',
+    EBAY_12: '',
+    EBAY_18: '',
+    EBAY_20: '',
+    EBAY_22: '',
+    EBAY_24: ''
+   },
+   stdio: 'ignore'
+  })
+  await waitForHealth(base)
+ })
+
+ after(() => { child.kill() })
+
+ test('health endpoint returns ok', async () => {
+  const r = await fetch(base + '/health')
+  assert.equal(r.status, 200)
+  assert.equal(await r.text(), 'ok')
+ })
+
+ test('homepage serves the calculator', async () => {
+  const r = await fetch(base + '/')
+  assert.equal(r.status, 200)
+  assert.match(await r.text(), /NAS drive calculator/)
+ })
+
+ test('missing routes return a custom 404 page', async () => {
+  const r = await fetch(base + '/this-route-does-not-exist')
+  assert.equal(r.status, 404)
+  assert.match(await r.text(), /404/)
+ })
+
+ test('static pages (about, faq, methodology, disclosure, privacy) are served', async () => {
+  for (const p of ['/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html']) {
+   const r = await fetch(base + p)
+   assert.equal(r.status, 200, `${p} should return 200`)
+  }
+ })
+
+ test('robots.txt and sitemap.xml are accessible', async () => {
+  const robots = await fetch(base + '/robots.txt')
+  assert.equal(robots.status, 200)
+  assert.match(await robots.text(), /Sitemap:/)
+  const sitemap = await fetch(base + '/sitemap.xml')
+  assert.equal(sitemap.status, 200)
+  assert.match(await sitemap.text(), /<urlset/)
+ })
+
+ test('source archives are not exposed', async () => {
+  for (const p of ['/source.zip', '/StackScout.zip']) {
+   const r = await fetch(base + p)
+   assert.equal(r.status, 404)
+  }
+ })
+
+ test('affiliate link configuration is exposed only for configured sizes', async () => {
+  const r = await fetch(base + '/links.json')
+  assert.equal(r.status, 200)
+  const links = await r.json()
+  assert.equal(links['16'], 'https://www.ebay.com/sch/i.html?_nkw=16TB+NAS+HDD')
+  assert.ok(!links['12'])
+  assert.ok(!links['24'])
+ })
+
+ test('invalid affiliate link configuration prevents the server from starting', async () => {
+  const bad = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
+   cwd: __dirname,
+   env: { ...process.env, PORT: '0', EBAY_12: 'https://not-ebay.example.com/aff' },
+   stdio: 'ignore'
+  })
+  const [code] = await once(bad, 'exit')
+  assert.notEqual(code, 0)
+ })
+}
+
+if (process.argv.includes('--log')) {
+ process.on('exit', code => {
+  const line = `${new Date().toISOString()} ${code === 0 ? 'PASS' : 'FAIL'} exit=${code} target=${target || 'local'}\n`
+  fs.appendFileSync(path.join(__dirname, 'health.log'), line)
+ })
+}
+
+function report (...args) {
+ console.log([new Date().toISOString(), ...args].join(' '))
+}

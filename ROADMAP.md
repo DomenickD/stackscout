@@ -1,0 +1,65 @@
+# ROADMAP.md
+
+Future development backlog for StackScout, in priority order. None of this
+blocks the initial production deployment — see `PROJECT_STATUS.md` for
+what's already live.
+
+## Priority 1 — Affiliate revenue
+
+- eBay Partner Network integration (apply, get approved, wire up
+  `EBAY_12`..`EBAY_24` as real Railway service variables)
+- Official eBay Browse API integration, subject to access approval
+- Automated hardware product discovery
+- Price-per-TB rankings across listings
+- Product condition filters (new / refurbished / recertified)
+- Shipping-aware price comparisons
+- Affiliate click reporting
+- Commission reporting where the partner program supports it
+
+## Priority 2 — Organic traffic
+
+- LLM VRAM requirements calculator
+- NAS RAID capacity calculator (extend current one: more RAID levels,
+  SHR/ZFS-style options)
+- Home server electricity cost calculator
+- GPU price-per-GB-of-VRAM calculator
+- Local AI vs. cloud API cost calculator
+- Mini PC comparison tool
+- Homelab power consumption calculator
+- Hardware compatibility guides
+
+## Priority 3 — Automated deal discovery
+
+- Scheduled product data collection (respecting retailer terms of service)
+- Product normalization
+- Duplicate listing detection
+- Historical price tracking where permitted
+- Deal scoring based on actual historical data (never fabricated)
+- Expired listing removal
+- Price drop detection
+- Configurable product categories
+
+## Priority 4 — Autonomous maintenance
+
+- Scheduled health monitoring (`monitor.sh`, already available —
+  owner opts in with `--install`)
+- Automated test execution (GitHub Actions CI, already live)
+- Broken link detection
+- Search performance analysis
+- Automated issue creation
+- AI-generated improvement proposals
+- Automated pull requests
+- Weekly business performance reports
+- Human approval required for high-impact production changes
+
+## Design constraints for all future work
+
+- Stay on vanilla HTML/CSS/JS + native `node:http`. No framework
+  migration, no required npm dependencies, no build step, unless the
+  owner explicitly approves a change.
+- No new paid services without explicit owner approval.
+- No fabricated prices, reviews, testimonials, or traffic/revenue figures,
+  ever.
+- Any automated product-data collection must respect each retailer's
+  terms of service — no scraping in violation of ToS, no automated
+  affiliate clicks or purchases.

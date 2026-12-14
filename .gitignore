@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+health.log
+*.log
+.DS_Store
+Thumbs.db
+*.zip

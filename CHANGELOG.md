@@ -1,0 +1,48 @@
+# CHANGELOG.md
+
+Human-readable change history. Newest first.
+
+## 2026-12-14 — Production readiness pass
+
+- Extracted calculator math into `calc.js`, shared by the browser and the
+  test suite (previously duplicated inline in `index.html`).
+- Split the monolithic `index.html` into `index.html` + `style.css` +
+  `app.js`, enabling a strict Content-Security-Policy with no
+  `unsafe-inline`.
+- `server.js`: added security headers (CSP, HSTS, X-Frame-Options,
+  Referrer-Policy, Permissions-Policy), per-request canonical/OG URL
+  substitution, `robots.txt` and `sitemap.xml` generation, a custom 404
+  page, and removed the legacy `LOCAL_PREVIEW`/`source.zip` route
+  (vestige of the old ZIP-distribution flow; no longer applicable now
+  that the project is a normal git repo).
+- Added About, FAQ, Methodology, Affiliate Disclosure, and Privacy Policy
+  pages, cross-linked from the homepage footer/nav.
+- Expanded `test.js` (Node's built-in `node:test` runner, no new
+  dependency) to cover: no-parity/RAID 5/RAID 6 drive-count math,
+  insufficient-bay rejection, invalid price/capacity rejection, cheapest-
+  configuration tie-breaking, default-price reset data, health endpoint,
+  missing routes, static page availability, robots.txt/sitemap.xml,
+  source-archive exposure, and both valid and invalid `EBAY_*` affiliate
+  link configuration. Local/CI runs spawn their own `server.js` instance;
+  passing a URL switches to a smaller production-monitoring check set.
+- Added `.gitignore` and `.env.example`.
+- Added a GitHub Actions workflow (`.github/workflows/test.yml`) running
+  `npm test` on push/PR, independent of any production server.
+- Replaced `Monitor.cmd` + `monitor.ps1` and `Publish.cmd` with bash
+  equivalents (`monitor.sh`, `publish.sh`) per owner request, run via Git
+  Bash on Windows. `monitor.sh` adds retry/backoff, log rotation, and an
+  explicit `--install`/`--uninstall` flow for the Windows Task Scheduler
+  entry (via `schtasks.exe`); it never installs anything without that
+  flag.
+- Added shared multi-agent docs: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
+  `PROJECT_STATUS.md`, `ROADMAP.md`, `TASKS.md`, `DEPLOYMENT.md`, this
+  file.
+- Rewrote `README.md` for the current git-based workflow (previous
+  version described the one-time ZIP-distribution/`Publish.cmd` flow,
+  which no longer applies).
+
+## Earlier
+
+- Initial NAS drive calculator (RAID 5/6 math, eBay search links,
+  conditional affiliate disclosure, health check) created in a prior
+  ChatGPT session and committed as the project's initial commit.

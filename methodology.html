@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculator methodology | StackScout</title>
+<meta name="description" content="How StackScout's NAS drive calculator computes drive counts, usable capacity, total cost and the recommended configuration.">
+<link rel="canonical" href="{{CANONICAL}}/methodology.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackScout">
+<meta property="og:title" content="Calculator methodology | StackScout">
+<meta property="og:description" content="How StackScout's NAS drive calculator computes drive counts, usable capacity, total cost and the recommended configuration.">
+<meta property="og:url" content="{{CANONICAL}}/methodology.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div class="top"><nav><b class="brand"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#65e5c5" d="M0 8L15 1 30 8 15 15ZM0 12L15 19 30 12V17L15 24 0 17ZM0 21L15 28 30 21V25L15 32 0 25Z"/></svg><a href="/">StackScout</a></b>
+<div class="links"><a href="/#guide">Buying guide</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a></div></nav></div>
+<main class="page"><section>
+<h1>Calculator methodology</h1>
+<p>The NAS drive calculator assumes a single array of identical drives. For each candidate drive size it computes:</p>
+<h2>1. Minimum drive count</h2>
+<p>Data drives needed: the storage target divided by drive size, rounded up. Parity drives added: 0 for no parity, 1 for RAID 5, 2 for RAID 6. The result is floored at the RAID level's minimum array size — 3 drives for RAID 5, 4 for RAID 6 — even if fewer would otherwise be computed.</p>
+<h2>2. Usable capacity</h2>
+<p>(Drive count − parity drives) × drive size, in decimal terabytes (1 TB = 1,000,000,000,000 bytes), matching how manufacturers label drives. This is capacity before filesystem overhead, reserved space and formatting, which typically reduce usable space further. A 48 TB array is roughly 43.7 TiB after binary conversion, before formatting.</p>
+<h2>3. Total cost</h2>
+<p>The price you enter for one drive, rounded to the nearest cent, multiplied by the drive count for that size.</p>
+<h2>4. Recommendation</h2>
+<p>Among drive sizes that (a) fit within your available bays and (b) have a valid, positive price entered, the calculator recommends the lowest total cost. Ties are broken in favor of fewer drives.</p>
+<h2>What this does not account for</h2>
+<ul>
+<li>Enclosure, controller, cabling, electricity or cooling costs</li>
+<li>Backups — RAID protects against drive failure, not deletion, ransomware or site loss</li>
+<li>Rebuild time and the elevated failure risk of remaining drives during a rebuild</li>
+<li>Drive interface (SATA vs. SAS), recording technology (CMR vs. SMR) or NAS compatibility — verify these on the listing</li>
+<li>Future drive price changes or expansion costs</li>
+</ul>
+<p>The full, unminified calculation logic is open for review in <a href="/calc.js">calc.js</a>.</p>
+</section></main>
+</body></html>
