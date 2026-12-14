@@ -11,17 +11,21 @@ https://stackscout-production.up.railway.app
 Node.js 20+, native `node:http`, vanilla HTML/CSS/JS, no required npm
 dependencies, no build step. Full details in `AGENTS.md`.
 
-Files:
-- `server.js` — HTTP server, affiliate-link validation, security headers,
-  routing, canonical/OG URL substitution, robots.txt/sitemap.xml
-- `calc.js` — pure calculator logic (shared by browser + tests)
-- `index.html` / `style.css` / `app.js` — homepage calculator UI
-- `about.html`, `faq.html`, `methodology.html`, `disclosure.html`,
-  `privacy.html`, `404.html` — static content pages
-- `test.js` — Node built-in test runner, unit + integration tests
-- `monitor.sh` — production health-check script, optional Windows Task
-  Scheduler install
-- `publish.sh` — one-time GitHub repo creation (not needed; repo exists)
+Files (reorganized 2026-12-14 — see `agents/AGENTS.md` "Repository layout"):
+- `src/server.js` — HTTP server, affiliate-link validation, security
+  headers, routing, canonical/OG URL substitution, robots.txt/sitemap.xml
+- `public/calc.js` — pure calculator logic (shared by browser + tests)
+- `public/index.html` / `public/style.css` / `public/app.js` — homepage
+  calculator UI
+- `public/about.html`, `public/faq.html`, `public/methodology.html`,
+  `public/disclosure.html`, `public/privacy.html`, `public/404.html` —
+  static content pages
+- `test/test.js` — Node built-in test runner, unit + integration tests
+- `scripts/monitor.sh` — production health-check script, optional
+  Windows Task Scheduler install
+- `scripts/publish.sh` — one-time GitHub repo creation (not needed; repo
+  exists)
+- `agents/` — this file and the rest of the multi-agent docs
 
 ## Deployment status
 
@@ -76,7 +80,7 @@ All optional — the app runs with none of them set.
 | `PORT` | Set automatically by Railway |
 | `EBAY_12`, `EBAY_16`, `EBAY_18`, `EBAY_20`, `EBAY_22`, `EBAY_24` | Approved eBay Partner Network links per drive size. Must be `https://` and host `www.ebay.com`, `ebay.com`, `ebay.us`, or `rover.ebay.com` with no embedded credentials, or the server refuses to start. |
 | `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Search Console / Bing Webmaster Tools ownership tokens. Rendered as a `<meta>` tag on the homepage only if present and `/^[A-Za-z0-9_-]{1,256}$/`; otherwise silently ignored. |
-| `SITE_URL` | Only used by `monitor.sh`/`test.js` when checking a deployed instance |
+| `SITE_URL` | Only used by `scripts/monitor.sh`/`test/test.js` when checking a deployed instance |
 
 See `.env.example`.
 
@@ -88,7 +92,7 @@ See `.env.example`.
 - Set real `EBAY_*` values as Railway service variables once approved
   (`railway variables --set EBAY_16=...` or via the dashboard)
 - Opt in to local health monitoring:
-  `./monitor.sh --site-url https://stackscout-production.up.railway.app --install`
+  `./scripts/monitor.sh --site-url https://stackscout-production.up.railway.app --install`
   (not installed automatically)
 - Optionally set `GOOGLE_SITE_VERIFICATION`/`BING_SITE_VERIFICATION` as
   Railway variables once you start the ownership-verification flow in
@@ -97,8 +101,11 @@ See `.env.example`.
 ## Last verified test results
 
 - `npm test` (local, spawns its own server) — 18/18 passing, 2026-12-14
-- `node test.js https://stackscout-production.up.railway.app --log`
+- `node test/test.js https://stackscout-production.up.railway.app --log`
   (production checks) — 12/12 passing, 2026-12-14
+- Full repo reorg into `public/`/`src/`/`test/`/`scripts/`/`agents/`
+  verified 2026-12-14: `npm start` and `npm test` both pass from the new
+  layout
 - Manual production checks (2026-12-14): homepage, /health, all static
   pages 200; unknown routes and /source.zip 404; robots.txt/sitemap.xml
   reachable with correct absolute URLs; security headers present; no

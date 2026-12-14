@@ -14,7 +14,8 @@ for (const size of sizes) {
  links[size] = url.href
 }
 
-const read = name => fs.readFileSync(path.join(__dirname, name))
+const PUBLIC_DIR = path.join(__dirname, '..', 'public')
+const read = name => fs.readFileSync(path.join(PUBLIC_DIR, name))
 
 // Pages that need {{CANONICAL}} substituted with the requesting origin.
 const htmlPages = {

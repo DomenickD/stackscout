@@ -28,25 +28,31 @@ server for integration tests — no running instance required first.
 
 ## Project layout
 
-- `server.js` — HTTP server: routing, affiliate-link validation, security
-  headers, canonical/OG URL substitution, `robots.txt`/`sitemap.xml`
-- `calc.js` — pure calculator math, shared by the browser and `test.js`
-- `index.html` / `style.css` / `app.js` — homepage calculator UI
-- `about.html`, `faq.html`, `methodology.html`, `disclosure.html`,
-  `privacy.html`, `404.html` — static content pages
-- `test.js` — automated tests (Node's built-in test runner)
-- `monitor.sh` — optional production health-check script
-- `publish.sh` — one-time GitHub repo creation (not needed for this repo
-  — it already exists; refuses to run on top of an existing `.git`)
+- `public/` — everything the server sends to a browser: `index.html` /
+  `style.css` / `app.js` (homepage calculator UI), `calc.js` (pure
+  calculator math, shared by the browser and `test/test.js`),
+  `about.html`, `faq.html`, `methodology.html`, `disclosure.html`,
+  `privacy.html`, `404.html`, `favicon.svg`
+- `src/server.js` — HTTP server: routing, affiliate-link validation,
+  security headers, canonical/OG URL substitution, `robots.txt`/`sitemap.xml`
+- `test/test.js` — automated tests (Node's built-in test runner)
+- `scripts/monitor.sh` — optional production health-check script
+- `scripts/publish.sh` — one-time GitHub repo creation (not needed for
+  this repo — it already exists; refuses to run on top of an existing `.git`)
+- `agents/` — shared instructions and status docs for AI agents working
+  in this repo (see below)
 
-See `AGENTS.md` for the fuller architecture notes and contribution rules
-(shared by any AI agent working in this repo), `PROJECT_STATUS.md` for
-current state, and `ROADMAP.md` / `TASKS.md` for what's planned/in flight.
+See `agents/AGENTS.md` for the fuller architecture notes and
+contribution rules, `agents/PROJECT_STATUS.md` for current state, and
+`agents/ROADMAP.md` / `agents/TASKS.md` for what's planned/in flight.
+Note: since these moved out of the repo root, Claude Code/Codex/Gemini
+CLI no longer auto-load them — point an agent at `agents/AGENTS.md`
+explicitly.
 
 ## Deployment
 
 Deployed to Railway from this GitHub repository (`main` branch
-auto-deploys). See `DEPLOYMENT.md` for setup, verification and env vars.
+auto-deploys). See `agents/DEPLOYMENT.md` for setup, verification and env vars.
 
 ## Turning on commissions
 
@@ -66,11 +72,11 @@ configured. Full disclosure: `/disclosure.html`.
 ## Monitoring (optional)
 
 ```sh
-./monitor.sh --site-url https://your-service.up.railway.app --install
+./scripts/monitor.sh --site-url https://your-service.up.railway.app --install
 ```
 
 Checks the deployed site every 4 hours (retry/backoff, rotated log in
 `health.log`), via Windows Task Scheduler (no admin rights) on Windows or
 a crontab line elsewhere. Not installed automatically — run it yourself
-when you're ready. Remove with `./monitor.sh --uninstall`. See
-`DEPLOYMENT.md` for details.
+when you're ready. Remove with `./scripts/monitor.sh --uninstall`. See
+`agents/DEPLOYMENT.md` for details.

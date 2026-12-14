@@ -3,7 +3,8 @@
 # Do NOT run this if the project is already a Git repository with a
 # remote -- it refuses to run in that case. Use plain `git push` instead.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/.."
 
 echo "This creates a private StackScout repo on your signed-in GitHub account."
 
@@ -26,9 +27,12 @@ case "$confirm" in
 esac
 
 git init -b main
-git add README.md index.html server.js package.json test.js calc.js app.js style.css railway.json \
- about.html faq.html methodology.html disclosure.html privacy.html 404.html favicon.svg \
- .gitignore .env.example publish.sh monitor.sh
+git add README.md package.json railway.json .gitignore .env.example \
+ public/index.html public/style.css public/app.js public/calc.js public/favicon.svg \
+ public/about.html public/faq.html public/methodology.html public/disclosure.html public/privacy.html public/404.html \
+ src/server.js test/test.js scripts/publish.sh scripts/monitor.sh \
+ agents/AGENTS.md agents/CLAUDE.md agents/GEMINI.md agents/PROJECT_STATUS.md agents/ROADMAP.md agents/TASKS.md agents/CHANGELOG.md agents/DEPLOYMENT.md \
+ .github/workflows/test.yml
 git -c user.name=StackScout -c user.email=stackscout@example.invalid commit -m "Launch NAS drive calculator"
 gh repo create StackScout --private --source=. --remote=origin --push
 

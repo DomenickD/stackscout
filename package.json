@@ -1,1 +1,1 @@
-{"name":"stackscout","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":">=20"}}
+{"name":"stackscout","private":true,"scripts":{"start":"node src/server.js","test":"node test/test.js"},"engines":{"node":">=20"}}

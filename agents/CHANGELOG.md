@@ -2,6 +2,31 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-14 — Repository reorganization
+
+- Moved everything out of a flat root into a conventional layout:
+  `public/` (everything served to the browser: index.html, style.css,
+  app.js, calc.js, favicon.svg, the static content pages, 404.html),
+  `src/server.js`, `test/test.js`, `scripts/` (monitor.sh, publish.sh),
+  and `agents/` (AGENTS.md, CLAUDE.md, GEMINI.md, PROJECT_STATUS.md,
+  ROADMAP.md, TASKS.md, CHANGELOG.md, DEPLOYMENT.md). Used `git mv` to
+  preserve file history.
+- `package.json`, `railway.json`, `README.md`, `.env.example`,
+  `.gitignore` and `.github/` stay at the repo root per tool convention.
+  `package.json`'s `start`/`test` scripts now point at `src/server.js` /
+  `test/test.js` — Railway and CI invoke those scripts unchanged, so no
+  Railway-side config update was needed.
+- **Trade-off, explicitly chosen by the owner**: `CLAUDE.md`, `AGENTS.md`
+  and `GEMINI.md` moved into `agents/` with no stub left at the repo
+  root. Claude Code, Codex and Gemini CLI no longer auto-discover these
+  files from the project root — an agent (or its harness) needs to be
+  pointed at `agents/AGENTS.md` explicitly going forward.
+- Updated all internal path references (`src/server.js`'s `PUBLIC_DIR`,
+  `test/test.js`'s spawn/require paths and health-log location,
+  `scripts/monitor.sh`/`scripts/publish.sh`'s root-relative paths) and
+  re-verified: `npm start` and `npm test` both pass (18/18) from the new
+  layout.
+
 ## 2026-12-14 — Search engine site-verification support
 
 - Applied `StackScout-verification.patch`: `server.js` now renders

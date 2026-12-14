@@ -25,6 +25,8 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | Deploy to Railway (link/create project, generate domain) | COMPLETE — https://stackscout-production.up.railway.app |
 | Production verification (homepage, /health, calculator, robots/sitemap, no exposed secrets) | COMPLETE |
 | Prepare eBay Partner Network application description | COMPLETE — see `DEPLOYMENT.md` |
+| Apply search-engine site-verification meta tag support (`StackScout-verification.patch`) | COMPLETE |
+| Reorganize repo into `public/`/`src/`/`test/`/`scripts/`/`agents/` | COMPLETE |
 
 ## Backlog (not started)
 
@@ -40,6 +42,7 @@ actually starts on them.
   application or accept the agreement.
 - Setting real `EBAY_12`..`EBAY_24` Railway variables — requires approved,
   owner-generated affiliate links. Never invent these.
-- Installing the 4-hourly local health check (`monitor.sh --install`) —
-  owner must run this themselves; agents should not install persistent
-  scheduled tasks without explicit approval.
+- Installing the 4-hourly local health check
+  (`scripts/monitor.sh --install`) — owner must run this themselves;
+  agents should not install persistent scheduled tasks without explicit
+  approval.

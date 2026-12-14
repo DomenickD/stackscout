@@ -41,7 +41,7 @@ what's already live.
 
 ## Priority 4 — Autonomous maintenance
 
-- Scheduled health monitoring (`monitor.sh`, already available —
+- Scheduled health monitoring (`scripts/monitor.sh`, already available —
   owner opts in with `--install`)
 - Automated test execution (GitHub Actions CI, already live)
 - Broken link detection

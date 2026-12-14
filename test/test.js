@@ -1,20 +1,25 @@
-// Test suite for StackScout. Run with `node test.js` (no dependencies).
+// Test suite for StackScout. Run with `npm test` / `node test/test.js`
+// (no dependencies).
 //
 // Two modes:
 //  - Local/CI (default): unit-tests calc.js directly, then spawns its own
 //    server.js on an ephemeral port and runs integration tests against it.
 //    This is what GitHub Actions and `npm test` use -- no production
 //    server required.
-//  - Production monitor: `node test.js <SITE_URL> [--log]` (or SITE_URL env
-//    var) skips spawning a server and runs a smaller set of checks against
-//    the given URL instead. Used by monitor.ps1.
+//  - Production monitor: `node test/test.js <SITE_URL> [--log]` (or
+//    SITE_URL env var) skips spawning a server and runs a smaller set of
+//    checks against the given URL instead. Used by scripts/monitor.sh.
 const { test, before, after } = require('node:test')
 const assert = require('node:assert/strict')
 const { spawn } = require('node:child_process')
 const { once } = require('node:events')
 const path = require('node:path')
 const fs = require('node:fs')
-const calc = require('./calc.js')
+const calc = require('../public/calc.js')
+
+const ROOT_DIR = path.join(__dirname, '..')
+const SERVER_PATH = path.join(ROOT_DIR, 'src', 'server.js')
+const HEALTH_LOG = path.join(ROOT_DIR, 'health.log')
 
 const target = (process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : null) || process.env.SITE_URL
 
@@ -132,8 +137,8 @@ if (target) {
  before(async () => {
   const port = 3100 + Math.floor(Math.random() * 2000)
   base = `http://127.0.0.1:${port}`
-  child = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
-   cwd: __dirname,
+  child = spawn(process.execPath, [SERVER_PATH], {
+   cwd: ROOT_DIR,
    env: {
     ...process.env,
     PORT: String(port),
@@ -202,8 +207,8 @@ if (target) {
  })
 
  test('invalid affiliate link configuration prevents the server from starting', async () => {
-  const bad = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
-   cwd: __dirname,
+  const bad = spawn(process.execPath, [SERVER_PATH], {
+   cwd: ROOT_DIR,
    env: { ...process.env, PORT: '0', EBAY_12: 'https://not-ebay.example.com/aff' },
    stdio: 'ignore'
   })
@@ -214,8 +219,8 @@ if (target) {
  test('valid search-engine verification tokens are injected into the homepage', async () => {
   const port = 3100 + Math.floor(Math.random() * 2000)
   const verifyBase = `http://127.0.0.1:${port}`
-  const child2 = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
-   cwd: __dirname,
+  const child2 = spawn(process.execPath, [SERVER_PATH], {
+   cwd: ROOT_DIR,
    env: { ...process.env, PORT: String(port), GOOGLE_SITE_VERIFICATION: 'abcDEF123_-xyz', BING_SITE_VERIFICATION: 'bing789TOKEN' },
    stdio: 'ignore'
   })
@@ -232,8 +237,8 @@ if (target) {
  test('malformed verification tokens are rejected, not injected', async () => {
   const port = 3100 + Math.floor(Math.random() * 2000)
   const verifyBase = `http://127.0.0.1:${port}`
-  const child3 = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
-   cwd: __dirname,
+  const child3 = spawn(process.execPath, [SERVER_PATH], {
+   cwd: ROOT_DIR,
    env: { ...process.env, PORT: String(port), GOOGLE_SITE_VERIFICATION: '"><script>alert(1)</script>' },
    stdio: 'ignore'
   })
@@ -251,7 +256,7 @@ if (target) {
 if (process.argv.includes('--log')) {
  process.on('exit', code => {
   const line = `${new Date().toISOString()} ${code === 0 ? 'PASS' : 'FAIL'} exit=${code} target=${target || 'local'}\n`
-  fs.appendFileSync(path.join(__dirname, 'health.log'), line)
+  fs.appendFileSync(HEALTH_LOG, line)
  })
 }
 

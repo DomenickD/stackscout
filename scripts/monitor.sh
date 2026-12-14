@@ -6,15 +6,16 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TEST_JS="$SCRIPT_DIR/test.js"
-LOG_FILE="$SCRIPT_DIR/health.log"
-OLD_LOG_FILE="$SCRIPT_DIR/health.log.old"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+TEST_JS="$ROOT_DIR/test/test.js"
+LOG_FILE="$ROOT_DIR/health.log"
+OLD_LOG_FILE="$ROOT_DIR/health.log.old"
 MAX_LOG_BYTES=2097152
 TASK_NAME="StackScout Health"
 
 usage() {
  cat <<EOF
-Usage: ./monitor.sh [--site-url URL] [--install] [--uninstall] [--no-install]
+Usage: ./scripts/monitor.sh [--site-url URL] [--install] [--uninstall] [--no-install]
 
   --site-url URL   Public https://...up.railway.app URL to check.
                    Falls back to \$STACKSCOUT_SITE_URL, then an
@@ -25,8 +26,8 @@ Usage: ./monitor.sh [--site-url URL] [--install] [--uninstall] [--no-install]
                    (this is what the scheduled run itself uses).
 
 Examples:
-  ./monitor.sh --site-url https://your-service.up.railway.app --install
-  ./monitor.sh --uninstall
+  ./scripts/monitor.sh --site-url https://your-service.up.railway.app --install
+  ./scripts/monitor.sh --uninstall
 EOF
 }
 
@@ -131,7 +132,7 @@ fi
 if have_schtasks; then
  if schtasks.exe /query /tn "$TASK_NAME" >/dev/null 2>&1; then
   echo "Scheduled task '$TASK_NAME' already exists -- leaving it as is."
-  echo "To change the URL: ./monitor.sh --uninstall, then rerun with --install."
+  echo "To change the URL: ./scripts/monitor.sh --uninstall, then rerun with --install."
   exit 0
  fi
  BASH_WIN="$(to_win_path "$(command -v bash)")"
@@ -141,7 +142,7 @@ if have_schtasks; then
   /tr "\"$BASH_WIN\" \"$SCRIPT_WIN\" --site-url \"$SITE_URL\" --no-install" /f >/dev/null
  echo "Installed scheduled task '$TASK_NAME' (runs every 4 hours while signed in)."
  echo "Logs: $LOG_FILE"
- echo "To remove it: ./monitor.sh --uninstall"
+ echo "To remove it: ./scripts/monitor.sh --uninstall"
 else
  echo "schtasks.exe not found (not Windows). Add this line with 'crontab -e' instead:"
  echo "0 */4 * * * STACKSCOUT_SITE_URL=$SITE_URL $NODE_BIN $TEST_JS --log"

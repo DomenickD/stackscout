@@ -51,13 +51,13 @@ immediately once listening — no warmup dependency.
 After `railway up` or an auto-deploy from a push:
 
 ```sh
-node test.js https://your-service.up.railway.app
+node test/test.js https://your-service.up.railway.app
 ```
 
 or use the full monitoring script, which retries transient failures:
 
 ```sh
-./monitor.sh --site-url https://your-service.up.railway.app --no-install
+./scripts/monitor.sh --site-url https://your-service.up.railway.app --no-install
 ```
 
 Manually confirm in a browser:
@@ -75,14 +75,14 @@ Manually confirm in a browser:
 Optional, opt-in, owner-run (never installed automatically by an agent):
 
 ```sh
-./monitor.sh --site-url https://your-service.up.railway.app --install
+./scripts/monitor.sh --site-url https://your-service.up.railway.app --install
 ```
 
 Installs a Windows Task Scheduler entry (via `schtasks.exe`, no admin
 rights) that re-checks every 4 hours, retries transient failures with
-backoff, and logs to `health.log` (auto-rotated past 2 MB). Remove with
-`./monitor.sh --uninstall`. On non-Windows systems, the script prints a
-crontab line to add instead.
+backoff, and logs to `health.log` at the repo root (auto-rotated past 2
+MB). Remove with `./scripts/monitor.sh --uninstall`. On non-Windows
+systems, the script prints a crontab line to add instead.
 
 The production site does not depend on this script, or on any AI agent,
 to keep running — it's purely an external check.
