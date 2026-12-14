@@ -17,14 +17,14 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | Add `.gitignore` / `.env.example` | COMPLETE |
 | Add GitHub Actions CI workflow | COMPLETE |
 | Convert monitoring/publish scripts from `.cmd`/`.ps1` to bash (`monitor.sh`, `publish.sh`) | COMPLETE |
-| Rewrite `README.md` for the git-based workflow | TODO |
-| Create shared agent docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `PROJECT_STATUS.md`, `ROADMAP.md`, `TASKS.md`, `CHANGELOG.md`, `DEPLOYMENT.md`) | IN PROGRESS |
+| Rewrite `README.md` for the git-based workflow | COMPLETE |
+| Create shared agent docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `PROJECT_STATUS.md`, `ROADMAP.md`, `TASKS.md`, `CHANGELOG.md`, `DEPLOYMENT.md`) | COMPLETE |
 | Local test run (`npm start`, `npm test`) | COMPLETE |
 | Browser verification (desktop + mobile, console errors, links) | COMPLETE |
-| Commit and push to GitHub | TODO |
-| Deploy to Railway (link/create project, generate domain) | TODO |
-| Production verification (homepage, /health, calculator, robots/sitemap, no exposed secrets) | TODO |
-| Prepare eBay Partner Network application description | TODO |
+| Commit and push to GitHub | COMPLETE |
+| Deploy to Railway (link/create project, generate domain) | COMPLETE — https://stackscout-production.up.railway.app |
+| Production verification (homepage, /health, calculator, robots/sitemap, no exposed secrets) | COMPLETE |
+| Prepare eBay Partner Network application description | COMPLETE — see `DEPLOYMENT.md` |
 
 ## Backlog (not started)
 

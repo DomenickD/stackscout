@@ -2,16 +2,18 @@
 
 ## Hosting
 
-Railway, deploying from the GitHub repository
-`https://github.com/DomenickD/stackscout` (`main` branch) so pushes
-auto-redeploy. No database, no additional services.
+**Live.** Railway project "StackScout" (workspace: domenickd's Projects),
+service `stackscout`, production environment, deploying from the GitHub
+repository `https://github.com/DomenickD/stackscout` (`main` branch) so
+pushes auto-redeploy. Public domain:
+`https://stackscout-production.up.railway.app`. No database, no
+additional services.
 
-## One-time setup
+## One-time setup (already done; kept for reference)
 
 1. `railway login` (interactive; only needed once per machine/account)
-2. From the repository root: `railway link` to attach to an existing
-   StackScout project, or `railway init` to create one if it doesn't
-   exist yet
+2. From the repository root: `railway link --project <id>` to attach to
+   the StackScout project
 3. Set affiliate variables once approved (optional, see below):
    `railway variables --set EBAY_16=https://www.ebay.com/...`
 4. `railway up` to deploy, or rely on the GitHub integration to deploy on
@@ -28,8 +30,12 @@ should not be set.
 
 ## Health check
 
-`railway.json` configures `/health` as the deploy health check path
-(`healthcheckPath`), with a 60s timeout. The server returns `200 ok`
+The service's start command (`npm start`) and healthcheck
+(`healthcheckPath: /health`, 60s timeout) are set directly on the Railway
+service config. `railway.json` documents the same values but Railway's
+Config-as-Code support for `railway.json`/`railway.toml` is deprecated
+(cutoff 2026-12-01) — treat the live service config in the Railway
+dashboard/API as authoritative, not the file. The server returns `200 ok`
 immediately once listening — no warmup dependency.
 
 ## Verifying a deployment
@@ -78,3 +84,27 @@ to keep running — it's purely an external check.
 Uses the owner's existing Railway subscription. No database, no object
 storage, no additional paid services. A single always-on Node service at
 Railway's standard resource pricing for a small Node app.
+
+## eBay Partner Network application
+
+Apply at https://partnernetwork.ebay.com/ (owner must submit this
+themselves — no agent should submit the application or accept the
+partner agreement). Suggested application description:
+
+> StackScout (https://stackscout-production.up.railway.app) is a free
+> web tool for homelab, self-hosting and NAS storage buyers. Its NAS
+> drive calculator lets visitors enter a storage target, drive-bay count
+> and RAID level (RAID 5, RAID 6, or none), then compares total cost
+> across common drive capacities (12-24 TB) to recommend the cheapest
+> configuration, including cost per usable terabyte. Visitors click
+> through to eBay to shop for the recommended drive size. The audience
+> is technical buyers researching storage hardware — homelab/self-hosting
+> enthusiasts, NAS owners, and budget or refurbished-enterprise-hardware
+> shoppers. The site discloses affiliate relationships on every page with
+> an eBay link (see /disclosure.html) and does not use incentivized,
+> cashback, or coupon-code traffic.
+
+Update the URL/description if the production domain changes (e.g. a
+future custom domain). After approval, generate tracked links per drive
+size in eBay's link tools and set them as `EBAY_12`..`EBAY_24` Railway
+variables — see "Environment variables" above.

@@ -1,5 +1,7 @@
 # StackScout
 
+Live: https://stackscout-production.up.railway.app
+
 A NAS drive cost calculator for homelab, self-hosting and storage buyers:
 enter a storage target, bay count and RAID level, and it finds the
 cheapest drive configuration from the prices you enter, including cost

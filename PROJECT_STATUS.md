@@ -1,11 +1,10 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-14 (pre-deployment)
+Last updated: 2026-12-14 (deployed and verified)
 
 ## Production URL
 
-Not yet deployed. Will be the Railway-generated `https://*.up.railway.app`
-domain once Phase E/F (deploy + verify) completes — see `DEPLOYMENT.md`.
+https://stackscout-production.up.railway.app
 
 ## Architecture
 
@@ -26,10 +25,16 @@ Files:
 
 ## Deployment status
 
-**Not yet deployed to Railway.** Repository is connected to GitHub
-(`DomenickD/stackscout`). Railway CLI is installed and authenticated
-(`railway whoami` succeeds). Next step: link/create the Railway project
-and deploy — see `DEPLOYMENT.md`.
+**Live on Railway**, project "StackScout", service `stackscout`,
+production environment, connected to GitHub (`DomenickD/stackscout`,
+`main` branch) for auto-deploy on push. Public domain generated
+(`stackscout-production.up.railway.app`). Start command, `/health`
+healthcheck (60s timeout) and restart policy are set directly on the
+Railway service config (not via the now-deprecated `railway.json` — see
+`DEPLOYMENT.md`). Verified 2026-12-14: homepage, all static pages,
+`/health`, `robots.txt`, `sitemap.xml` all return correct responses;
+`/source.zip` and other unknown routes correctly 404; deploy logs show no
+application errors; no console errors in a live browser check.
 
 ## Implemented functionality
 
@@ -53,8 +58,9 @@ and deploy — see `DEPLOYMENT.md`.
 
 ## Active integrations
 
-- GitHub: `https://github.com/DomenickD/stackscout` (connected)
-- Railway: CLI authenticated, project not yet created/linked
+- GitHub: `https://github.com/DomenickD/stackscout` (connected, auto-deploy on push to `main`)
+- Railway: project "StackScout" (workspace: domenickd's Projects), service
+  `stackscout`, production environment — live
 - eBay Partner Network: not yet applied for — ordinary (non-affiliate)
   eBay search links are shown until `EBAY_*` vars are set
 
@@ -72,21 +78,28 @@ See `.env.example`.
 
 ## Pending manual steps (require the owner)
 
-- Approve/complete Railway deployment prompts if interactive auth is
-  needed (`railway login`)
 - Apply to the eBay Partner Network at
   https://partnernetwork.ebay.com/ (see prepared application description
-  in `DEPLOYMENT.md` or ask an agent to regenerate it)
+  in `DEPLOYMENT.md`)
 - Set real `EBAY_*` values as Railway service variables once approved
-- Opt in to local health monitoring: `./monitor.sh --site-url <url> --install`
+  (`railway variables --set EBAY_16=...` or via the dashboard)
+- Opt in to local health monitoring:
+  `./monitor.sh --site-url https://stackscout-production.up.railway.app --install`
   (not installed automatically)
 
 ## Last verified test results
 
-`npm test` — 16/16 passing (local run, 2026-12-14). See `CHANGELOG.md` for
-what the suite covers.
+- `npm test` (local, spawns its own server) — 16/16 passing, 2026-12-14
+- `node test.js https://stackscout-production.up.railway.app --log`
+  (production checks) — 12/12 passing, 2026-12-14
+- Manual production checks (2026-12-14): homepage, /health, all static
+  pages 200; unknown routes and /source.zip 404; robots.txt/sitemap.xml
+  reachable with correct absolute URLs; security headers present; no
+  console errors in a live browser check; deploy logs clean
 
 ## Recommended next task
 
-Deploy to Railway (`DEPLOYMENT.md`), then run production verification,
-then update this file's "Production URL" and "Deployment status" sections.
+Apply to the eBay Partner Network (owner action), then wire real
+`EBAY_*` values once approved. Otherwise, start on Priority 2 items in
+`ROADMAP.md` (organic-traffic calculators) — they don't block anything
+currently live.
