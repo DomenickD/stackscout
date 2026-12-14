@@ -50,7 +50,10 @@ application errors; no console errors in a live browser check.
 - Security headers: CSP (no `unsafe-inline`), HSTS, X-Frame-Options,
   Referrer-Policy, Permissions-Policy
 - About, FAQ, Methodology, Affiliate Disclosure, Privacy Policy pages
-- Automated test suite (16 tests as of this writing), GitHub Actions CI
+- Search Console / Bing Webmaster Tools site-verification meta tags on the
+  homepage, injected only when `GOOGLE_SITE_VERIFICATION`/
+  `BING_SITE_VERIFICATION` are set and pass a strict token-format check
+- Automated test suite (18 tests as of this writing), GitHub Actions CI
 
 ## Known issues
 
@@ -72,6 +75,7 @@ All optional — the app runs with none of them set.
 |---|---|
 | `PORT` | Set automatically by Railway |
 | `EBAY_12`, `EBAY_16`, `EBAY_18`, `EBAY_20`, `EBAY_22`, `EBAY_24` | Approved eBay Partner Network links per drive size. Must be `https://` and host `www.ebay.com`, `ebay.com`, `ebay.us`, or `rover.ebay.com` with no embedded credentials, or the server refuses to start. |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Search Console / Bing Webmaster Tools ownership tokens. Rendered as a `<meta>` tag on the homepage only if present and `/^[A-Za-z0-9_-]{1,256}$/`; otherwise silently ignored. |
 | `SITE_URL` | Only used by `monitor.sh`/`test.js` when checking a deployed instance |
 
 See `.env.example`.
@@ -86,10 +90,13 @@ See `.env.example`.
 - Opt in to local health monitoring:
   `./monitor.sh --site-url https://stackscout-production.up.railway.app --install`
   (not installed automatically)
+- Optionally set `GOOGLE_SITE_VERIFICATION`/`BING_SITE_VERIFICATION` as
+  Railway variables once you start the ownership-verification flow in
+  Search Console / Bing Webmaster Tools
 
 ## Last verified test results
 
-- `npm test` (local, spawns its own server) — 16/16 passing, 2026-12-14
+- `npm test` (local, spawns its own server) — 18/18 passing, 2026-12-14
 - `node test.js https://stackscout-production.up.railway.app --log`
   (production checks) — 12/12 passing, 2026-12-14
 - Manual production checks (2026-12-14): homepage, /health, all static

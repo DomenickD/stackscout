@@ -28,6 +28,14 @@ See `.env.example` and `PROJECT_STATUS.md`. None are required to run —
 affiliate links. `LOCAL_PREVIEW` is not used by the current server and
 should not be set.
 
+`GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` are optional too:
+set them to the token Search Console / Bing Webmaster Tools gives you for
+the HTML-tag verification method, and the homepage renders the matching
+`<meta>` tag. Values are validated against `/^[A-Za-z0-9_-]{1,256}$/`
+before being rendered — anything else is silently dropped, so this is
+safe to set from any source. Set via
+`railway variables --set GOOGLE_SITE_VERIFICATION=<token>`.
+
 ## Health check
 
 The service's start command (`npm start`) and healthcheck

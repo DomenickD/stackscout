@@ -25,6 +25,18 @@ const htmlPages = {
  '/disclosure.html': read('disclosure.html').toString(),
  '/privacy.html': read('privacy.html').toString()
 }
+// Search engines check the initial homepage HTML. Accept token values only.
+const verificationTags = [
+ ['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],
+ ['msvalidate.01', process.env.BING_SITE_VERIFICATION]
+].filter(([, value]) => value && /^[A-Za-z0-9_-]{1,256}$/.test(value))
+ .map(([name, value]) => `<meta name="${name}" content="${value}">`)
+ .join('')
+
+if (verificationTags) {
+ htmlPages['/'] = htmlPages['/'].replace('</head>', verificationTags + '</head>')
+}
+
 const notFoundPage = read('404.html').toString()
 
 const staticAssets = {

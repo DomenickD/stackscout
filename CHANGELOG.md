@@ -2,6 +2,18 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-14 — Search engine site-verification support
+
+- Applied `StackScout-verification.patch`: `server.js` now renders
+  `<meta name="google-site-verification">` / `<meta name="msvalidate.01">`
+  on the homepage when `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`
+  are set, gated by a strict `/^[A-Za-z0-9_-]{1,256}$/` token check so
+  malformed or malicious values are silently dropped rather than injected.
+- Added two regression tests (valid token renders; malformed token is
+  rejected) — suite is now 18 tests, all passing.
+- Documented the new variables in `.env.example`, `DEPLOYMENT.md`, and
+  `PROJECT_STATUS.md`.
+
 ## 2026-12-14 — Production readiness pass
 
 - Extracted calculator math into `calc.js`, shared by the browser and the

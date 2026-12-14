@@ -210,6 +210,42 @@ if (target) {
   const [code] = await once(bad, 'exit')
   assert.notEqual(code, 0)
  })
+
+ test('valid search-engine verification tokens are injected into the homepage', async () => {
+  const port = 3100 + Math.floor(Math.random() * 2000)
+  const verifyBase = `http://127.0.0.1:${port}`
+  const child2 = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
+   cwd: __dirname,
+   env: { ...process.env, PORT: String(port), GOOGLE_SITE_VERIFICATION: 'abcDEF123_-xyz', BING_SITE_VERIFICATION: 'bing789TOKEN' },
+   stdio: 'ignore'
+  })
+  try {
+   await waitForHealth(verifyBase)
+   const html = await (await fetch(verifyBase + '/')).text()
+   assert.match(html, /<meta name="google-site-verification" content="abcDEF123_-xyz">/)
+   assert.match(html, /<meta name="msvalidate\.01" content="bing789TOKEN">/)
+  } finally {
+   child2.kill()
+  }
+ })
+
+ test('malformed verification tokens are rejected, not injected', async () => {
+  const port = 3100 + Math.floor(Math.random() * 2000)
+  const verifyBase = `http://127.0.0.1:${port}`
+  const child3 = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
+   cwd: __dirname,
+   env: { ...process.env, PORT: String(port), GOOGLE_SITE_VERIFICATION: '"><script>alert(1)</script>' },
+   stdio: 'ignore'
+  })
+  try {
+   await waitForHealth(verifyBase)
+   const html = await (await fetch(verifyBase + '/')).text()
+   assert.doesNotMatch(html, /site-verification/)
+   assert.doesNotMatch(html, /<script>alert/)
+  } finally {
+   child3.kill()
+  }
+ })
 }
 
 if (process.argv.includes('--log')) {
