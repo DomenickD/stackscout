@@ -105,7 +105,9 @@ See `.env.example`.
   (production checks) — 12/12 passing, 2026-12-14
 - Full repo reorg into `public/`/`src/`/`test/`/`scripts/`/`agents/`
   verified 2026-12-14: `npm start` and `npm test` both pass from the new
-  layout
+  layout, pushed, auto-deployed to Railway (deployment
+  `153b6c7e-f725-4a8c-abb6-cd673c085293`, status SUCCESS, logs clean),
+  and re-verified live with 12/12 production checks passing
 - Manual production checks (2026-12-14): homepage, /health, all static
   pages 200; unknown routes and /source.zip 404; robots.txt/sitemap.xml
   reachable with correct absolute URLs; security headers present; no
