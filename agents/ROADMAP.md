@@ -32,6 +32,8 @@ See DECISIONS.md for the $20 payout threshold before considering RigBadger.com.
 
 ## Priority 3 — Automated deal discovery
 
+SS-15 covers normalization, filtering, deduplication, expiry and current-offer scoring in the private CLI. Sandbox testing and live access remain separate milestones. See [DEALS.md](DEALS.md).
+
 - Scheduled product data collection (respecting retailer terms of service)
 - Product normalization
 - Duplicate listing detection

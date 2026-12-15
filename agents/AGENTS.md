@@ -25,8 +25,8 @@ conversation history, or `PROJECT_STATUS.md` and `ROADMAP.md` below.
 public/    Everything server.js serves to a browser: index.html,
            style.css, app.js, calc.js, favicon.svg, and the static
            content pages (about/faq/methodology/disclosure/privacy/404)
-src/       server.js — the Node HTTP server
-test/      test.js — the whole test suite (unit + integration)
+src/       server.js — the Node HTTP server. deals/ runs separately via CLI.
+test/      test.js — suite entry point. deals.test.js uses synthetic fixtures and mock requests.
 scripts/   monitor.sh (production health checks), publish.sh (one-time
            GitHub repo creation, not needed for this repo)
 agents/    This file and the rest of the multi-agent docs (see below)
@@ -106,6 +106,7 @@ and GitHub Actions expect them. Root agent files point here. Keep the task board
 ## Where things live
 
 - Deployment steps and Railway specifics: `agents/DEPLOYMENT.md`
+- Private pricing engine and safe offline preview: `agents/DEALS.md`
 - Feature backlog, prioritized: `agents/ROADMAP.md`
 - Live task board: `agents/TASKS.md`
 - Human-readable change history: `agents/CHANGELOG.md`

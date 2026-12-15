@@ -35,6 +35,8 @@ async function waitForHealth (base, timeoutMs = 8000) {
  throw new Error('Server did not become healthy in time')
 }
 
+if (!target) require('./deals.test.js')
+
 // ---------- calc.js unit tests (always run, no server needed) ----------
 
 test('no-parity storage calculation uses full combined capacity', () => {

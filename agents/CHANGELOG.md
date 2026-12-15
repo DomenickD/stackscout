@@ -2,6 +2,12 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-15 — Private deal discovery
+
+- Added a bounded eBay Browse client, four model searches and comparisons including fixed shipping.
+- Added seller deduplication, expiry, a median-based candidate rule, synthetic fixtures and a standalone offline preview.
+- Verified offline with 38 tests. Public prices, affiliate settings and scheduled tasks remain unchanged.
+
 ## 2026-12-15 — RigBadger and GPU planning
 
 - Applied the RigBadger name, badger icon and shared navigation across the site. Kept existing infrastructure and verification.

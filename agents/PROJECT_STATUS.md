@@ -4,6 +4,8 @@ Last updated: 2026-12-15
 
 ## Current release · RigBadger
 
+Private development milestone SS-15 is complete. All 38 local tests passed, including the offline deal engine. See [DEALS.md](DEALS.md). No live API calls, historical data, public deals page or scheduled ingestion. Real eBay responses still require validation. The last verified public release is 78f9841 with 21 passing production checks.
+
 The public brand is RigBadger. Keep the existing StackScout Railway URL, GitHub repo, Google property and pending EPN application. See DECISIONS.md for the $20 received-payout milestone and migration sequence.
 
 - Four tools and nine sitemap pages. New routes /vram-calculator and /gpu-value-calculator share public/calc.js. public/nav.html is injected by src/server.js.
@@ -119,4 +121,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Monitor SS-04 for the EPN decision. Check discovery of both new pages and complete SS-10. See TASKS.md for acceptance criteria.
+Validate the Browse adapter in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07). While waiting, check search discovery (SS-14) and Bing (SS-10).

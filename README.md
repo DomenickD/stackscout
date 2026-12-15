@@ -52,6 +52,12 @@ contribution rules, `agents/PROJECT_STATUS.md` for current state, and
 `agents/ROADMAP.md` / `agents/TASKS.md` for what's planned/in flight.
 Root instructions point to the shared documents in agents/.
 
+## Private deal discovery
+
+Run `npm run deals` to compare synthetic drive and GPU offers offline.
+See [deal discovery](agents/DEALS.md) for the preview, scoring rules and eBay access requirements.
+The public calculators remain independent of this tool.
+
 ## Deployment
 
 Deployed to Railway from this GitHub repository (`main` branch

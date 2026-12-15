@@ -13,6 +13,10 @@ After approval and purchase, connect the custom domain to the existing Railway s
 - Compare GPU memory cost and purchase price independently. Never imply a benchmark or live inventory. Only the minimum memory is carried between tools, via a URL fragment.
 - Estimate one-GPU inference with full KV cache and adjustable runtime overhead. Qwen2.5 presets use the upstream configs linked from the tool. Avoid universal fit guarantees.
 
+## Private deal discovery
+
+The owner requested development during EPN review. Build the comparison engine now and validate it offline. Keep publication, persistent scheduling and price history deferred. Compare current offers from independent sellers within one model and condition. Record the decision rule and its limitations in DEALS.md.
+
 ## Original scope
 
 - Retain native Node, browser calculations and explicit page routes. Generate the sitemap from those routes to prevent drift.

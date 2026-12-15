@@ -43,6 +43,8 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | SS-06 | COMPLETE | Add a GPU value comparison with user-entered USD and VRAM, minimum memory filter, worked example, tests and sitemap coverage. |
 | SS-13 | BLOCKED | After $20 received, recheck domain availability, first-year and renewal costs and obtain purchase approval. Follow DECISIONS.md. |
 | SS-14 | TODO | Check Search Console discovery and indexing of both new calculator URLs. |
+| SS-15 | COMPLETE | Private Browse adapter, ranking, expiry, synthetic demo and preview tested offline. See DEALS.md. |
+| SS-16 | BLOCKED | With sandbox access, validate the Browse response shape and check sample exclusions. Keep real inventory private until SS-07 and a display review. |
 | SS-07 | BLOCKED | Confirm developer activation and production Browse permission before ingestion. Require timestamps, shipping, condition, deduplication and stale-price suppression. |
 | SS-08 | BLOCKED | Owner opt-in for persistent monitoring. Verify a scheduled run and log before marking complete. |
 | SS-09 | TODO | After SS-04/05, compare weekly search clicks with EPN clicks and confirmed commissions. Record unavailable data as unknown. |
