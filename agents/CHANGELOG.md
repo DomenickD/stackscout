@@ -2,6 +2,10 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-15 — Google Search Console
+
+- Deployed the homepage verification tag via Railway. Google verified the URL prefix and processed the sitemap successfully, discovering all seven pages.
+
 ## 2026-12-15 — Partner application
 
 - Confirmed receipt of the StackScout application. Keep ordinary search links until eBay approves the account and provides tracked destinations.

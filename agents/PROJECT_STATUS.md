@@ -9,7 +9,7 @@ Last updated: 2026-12-15
 - NOT STARTED in this checkout — GPU and LLM calculators, ingestion, historical prices, deal pages and business analytics.
 - PENDING EXTERNAL APPROVAL — eBay confirmed receipt of the StackScout Partner Network application on December 15. Do not reapply. Leave links untracked during review.
 - BLOCKED — live pricing requires separate API access. See MONETIZATION.md.
-- Google Search Console lists the production URL under unfinished verification. Bing verification, traffic and earnings remain unconfirmed.
+- Google Search Console verified the production URL prefix via HTML tag on December 15, 2026. Keep GOOGLE_SITE_VERIFICATION in Railway. Google read /sitemap.xml successfully and discovered seven pages. Indexing, Bing verification, traffic and earnings remain unconfirmed.
 - Release verification — fd59701 active on Railway. GitHub Actions, 19/19 local tests, 15/15 monitor tests, desktop interactions and 375px layout passed. Verify production against the current revision using AUTOMATION.md after each push.
 
 ## Production URL
@@ -111,4 +111,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Prioritize SS-04 and SS-05. SS-06 can proceed independently. See TASKS.md for acceptance criteria.
+Monitor SS-04 for the EPN decision. SS-06 and SS-10 can proceed independently. See TASKS.md for acceptance criteria.
