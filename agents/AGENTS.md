@@ -40,18 +40,14 @@ so both uses keep working.
 
 `package.json`, `railway.json`, `README.md`, `.env.example`, `.gitignore`
 and `.github/` stay at the repo root — that's where npm, Railway, GitHub
-and GitHub Actions expect them. **Note:** `CLAUDE.md`/`AGENTS.md`/
-`GEMINI.md` were moved into `agents/` on 2026-12-14, which means Claude
-Code, Codex and Gemini CLI no longer auto-load them from the repo root.
-If you're an agent reading this file, you (or your harness) were pointed
-at it explicitly — point the next agent at `agents/AGENTS.md` too.
+and GitHub Actions expect them. Root agent files point here. Keep the task board authoritative. See AUTOMATION.md, MONETIZATION.md and DECISIONS.md for operations.
 
 ## Architecture (keep it this simple)
 
 - **Runtime**: Node.js 20+, native `node:http` only. No framework, no
   required npm dependencies, no build step.
 - **Files served**: `public/index.html` + `public/style.css` +
-  `public/app.js` (calculator UI), `public/calc.js` (pure calculation
+  `public/app.js` (NAS UI), electricity.html and electricity.js (power UI), `public/calc.js` (pure calculation
   logic, shared by the browser and `test/test.js`), the static content
   pages in `public/`, `public/favicon.svg`. `robots.txt` and
   `sitemap.xml` are generated per-request in `src/server.js`, not static

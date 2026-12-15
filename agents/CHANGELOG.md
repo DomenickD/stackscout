@@ -2,6 +2,13 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-15 — Power estimates and NAS comparisons
+
+- Added /electricity-calculator and linked it from the NAS tool.
+- Displayed cost per usable TB for each eligible array. Excluded invalid price entries and removed the inline form handler.
+- Derived sitemap entries from page routes. Added metadata, internal link, asset and math checks.
+- Restored root agent entry points and recorded business dependencies.
+
 ## 2026-12-14 — Repository reorganization
 
 - Moved everything out of a flat root into a conventional layout:

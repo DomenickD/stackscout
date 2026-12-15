@@ -4,7 +4,7 @@ body{margin:0;background:#f4f6f8;color:#162638;font:15px/1.5 system-ui,sans-seri
 main,nav,header{width:min(1080px,92%);margin:auto}
 .top{background:#101f31;color:white}
 nav,header,.row,.head{display:flex;align-items:center;justify-content:space-between}
-nav{height:68px;border-bottom:1px solid #ffffff24;gap:16px;flex-wrap:wrap}
+nav{min-height:68px;padding:10px 0;border-bottom:1px solid #ffffff24;gap:16px;flex-wrap:wrap}
 nav .links{display:flex;gap:18px;flex-wrap:wrap}
 b.brand{font-size:21px;letter-spacing:-.8px;display:flex;gap:10px;align-items:center}
 .brand a{color:inherit;text-decoration:none}
@@ -32,6 +32,9 @@ p{margin:6px 0 15px;color:#536477}
 .head{background:#f3f6f9;color:#526273;border-radius:7px}
 .drive{border-bottom:1px solid #e8edf0}
 .win{background:#effcf7}
+.drive small{display:block;color:#536477;letter-spacing:0;font-size:12px}
+.drive span{overflow-wrap:anywhere}
+.drive input:invalid{border-color:#b53428}
 .drive input{width:85px;padding:7px;font-size:16px}
 .drive a{text-decoration:none;background:#18354d;color:white;border-radius:7px;text-align:center;font-weight:600;font-size:14px;padding:9px 3px}
 .drive a:hover{background:#077864}
@@ -50,8 +53,8 @@ summary{cursor:pointer;font-weight:650}
 .notfound{text-align:center;padding:70px 0}
 .notfound h1{font-size:clamp(40px,8vw,72px);margin-bottom:4px;color:#101f31}
 @media(max-width:760px){
-.art,.head{display:none}form{grid-template-columns:1fr 1fr;gap:12px}form label:last-child{grid-column:span 2}
-section{padding:16px}.grid.drive{grid-template-columns:repeat(3,1fr);padding:16px 6px;font-size:14px}
+.art,.head{display:none}form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}form label:last-child{grid-column:span 2}
+section{padding:16px}.grid.drive{grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 6px;font-size:14px}
 em{display:block;font:12px system-ui;color:#536477;margin-bottom:4px}
-.drive input{width:70px}.drive a{font-size:13px}.row{gap:8px}h2{font-size:18px}header p{font-size:15px}
+.drive input{width:calc(100% - 14px);padding:5px}.drive a{font-size:13px}.row{gap:8px}h2{font-size:18px}header p{font-size:15px}
 }

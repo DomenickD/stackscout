@@ -10,10 +10,10 @@
 <meta property="og:url" content="{{CANONICAL}}/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
 </head><body>
 <div class="top"><nav><b class="brand"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#65e5c5" d="M0 8L15 1 30 8 15 15ZM0 12L15 19 30 12V17L15 24 0 17ZM0 21L15 28 30 21V25L15 32 0 25Z"/></svg>StackScout</b>
-<div class="links"><a href="#guide">Buying guide</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a></div></nav>
+<div class="links"><a href="/electricity-calculator">Electricity</a><a href="#guide">Buying guide</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a></div></nav>
 <header><div><small>HOMELAB / STORAGE</small><h1>NAS drive calculator</h1><p>Find the cheapest set of drives that fits your storage needs. Compare total cost and price per usable terabyte.</p></div>
 <svg class="art" viewBox="0 0 330 190" aria-hidden="true">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7794ac" opacity=".5"/></pattern>
@@ -21,17 +21,18 @@
 <ellipse cx="166" cy="41" rx="49" ry="23" fill="#122b40"/><ellipse cx="166" cy="41" rx="13" ry="6" fill="#65e5c5"/><path d="M76 60L144 78M76 66L144 84" stroke="#7995a9"/><circle cx="179" cy="90" r="4" fill="#65e5c5"/><path d="M207 83L258 54" stroke-width="4"/></g></defs>
 <rect width="330" height="190" fill="url(#dots)"/><use href="#disk" y="80"/><use href="#disk" y="40"/><use href="#disk"/></svg>
 </header></div>
-<main><section><form onsubmit="return false">
+<main><section><form>
 <label>Usable storage needed (TB)<input type="number" id="goal" min="1" max="288" value="48"></label>
 <label>Available bays<select id="bays"></select></label>
 <label>Protection<select id="raid"><option value="0">No parity</option><option value="1" selected>RAID 5 · single parity</option><option value="2">RAID 6 · double parity</option></select></label>
 </form><div id="result" role="status"></div></section>
 <section><div class="row"><h2>Compare drive prices</h2><button id="reset">Reset prices</button></div>
-<p>Prices start as examples. Enter the delivered price of one drive in USD.</p>
+<p>Prices start as examples. Enter the delivered price of one drive in USD ($0.01–$99,999, up to two decimals). Clear a price to exclude it.</p>
 <p id="notice">Links open eBay searches. No commissions are active.</p>
-<div class="grid head"><span>Drive</span><span>Price each</span><span>Drives needed</span><span>Usable TB</span><span>Total cost</span><span>Shop</span></div>
+<div class="grid head"><span>Drive</span><span>Price each</span><span>Drives needed</span><span>Usable TB</span><span>Total cost<br>$/usable TB</span><span>Shop</span></div>
 <div id="rows"></div></section>
-<section id="guide"><h2>Before you buy</h2>
+<section id="guide">
+<p>Planning a 24/7 NAS? <a href="/electricity-calculator">Estimate its electricity cost</a>.</p><h2>Before you buy</h2>
 <details open><summary>Why can a higher price per TB be cheaper?</summary><p>For 48 TB with RAID 5, four 16 TB drives at $160 cost $640. Three 24 TB drives at $210 cost $630 and leave a bay free in a four-bay enclosure. Compare the whole array first, then weigh expansion room and warranty.</p></details>
 <details><summary>What should I check on a listing?</summary><p>Match the exact model to your NAS compatibility list. Check the interface (SATA or SAS), form factor and recording technology. For RAID, look for CMR drives. Compare warranty coverage, return windows and condition, especially for recertified drives. Search results may include incompatible hardware.</p></details>
 <details><summary>How are these estimates calculated?</summary><p>Each row assumes a new array of identical drives. Divide the target by drive size, round up and add one parity drive for RAID 5 or two for RAID 6. Minimum counts are three and four respectively. No parity uses the full combined capacity. The lowest total wins, with ties favoring fewer drives.</p><p>Usable capacity here is decimal TB after parity, before filesystem overhead and reserved space. Allow extra headroom. A 48 TB array is about 43.7 TiB before formatting. Costs exclude the enclosure, power and backups. RAID cannot replace a backup. See the full <a href="/methodology.html">calculator methodology</a>.</p></details>
@@ -39,6 +40,6 @@
 <footer><main>StackScout · Calculations run in your browser and are not saved. eBay handles purchases and applies its own privacy policy. This site may earn a commission from qualifying eBay purchases — see our <a href="/disclosure.html">affiliate disclosure</a>.
 <div class="links"><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy policy</a></div>
 </main></footer>
-<script src="/calc.js"></script>
-<script src="/app.js"></script>
+<script src="/calc.js?v=2"></script>
+<script src="/app.js?v=2"></script>
 </body></html>

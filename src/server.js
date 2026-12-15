@@ -20,6 +20,7 @@ const read = name => fs.readFileSync(path.join(PUBLIC_DIR, name))
 // Pages that need {{CANONICAL}} substituted with the requesting origin.
 const htmlPages = {
  '/': read('index.html').toString(),
+ '/electricity-calculator': read('electricity.html').toString(),
  '/about.html': read('about.html').toString(),
  '/faq.html': read('faq.html').toString(),
  '/methodology.html': read('methodology.html').toString(),
@@ -42,6 +43,7 @@ const notFoundPage = read('404.html').toString()
 
 const staticAssets = {
  '/style.css': ['text/css', read('style.css')],
+ '/electricity.js': ['text/javascript', read('electricity.js')],
  '/app.js': ['text/javascript', read('app.js')],
  '/calc.js': ['text/javascript', read('calc.js')],
  '/favicon.svg': ['image/svg+xml', read('favicon.svg')],
@@ -49,7 +51,7 @@ const staticAssets = {
  '/health': ['text/plain', 'ok']
 }
 
-const sitemapPaths = ['/', '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html']
+const sitemapPaths = Object.keys(htmlPages)
 
 function originFor (req) {
  const proto = req.headers['x-forwarded-proto'] || 'http'

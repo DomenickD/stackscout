@@ -21,11 +21,11 @@ what's already live.
 - LLM VRAM requirements calculator
 - NAS RAID capacity calculator (extend current one: more RAID levels,
   SHR/ZFS-style options)
-- Home server electricity cost calculator
+- Home server electricity cost calculator (implemented, SS-03)
 - GPU price-per-GB-of-VRAM calculator
 - Local AI vs. cloud API cost calculator
 - Mini PC comparison tool
-- Homelab power consumption calculator
+- Extend the electricity calculator for multi-device scenarios if demand warrants
 - Hardware compatibility guides
 
 ## Priority 3 — Automated deal discovery
@@ -44,7 +44,7 @@ what's already live.
 - Scheduled health monitoring (`scripts/monitor.sh`, already available —
   owner opts in with `--install`)
 - Automated test execution (GitHub Actions CI, already live)
-- Broken link detection
+- First-party link detection (implemented in CI and monitor mode)
 - Search performance analysis
 - Automated issue creation
 - AI-generated improvement proposals

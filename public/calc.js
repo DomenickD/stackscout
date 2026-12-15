@@ -1,4 +1,4 @@
-// Shared NAS storage calculator logic. Loaded as a plain <script> in the
+// Shared calculator logic. Loaded as a plain <script> in the
 // browser (attaches to window.StackScoutCalc) and via require() in tests
 // (module.exports) -- no build step, no dependency.
 (function (root) {
@@ -8,11 +8,12 @@
  const MAX_TARGET_TB = 288
 
  function isValidTarget(target) {
-  return Number.isFinite(target) && target >= MIN_TARGET_TB && target <= MAX_TARGET_TB
+  return Number.isInteger(target) && target >= MIN_TARGET_TB && target <= MAX_TARGET_TB
  }
 
  function isValidPrice(price) {
-  return Number.isFinite(price) && price > 0
+  return Number.isFinite(price) && price >= 0.01 && price <= 99999 &&
+   Math.abs(price * 100 - Math.round(price * 100)) < 1e-8
  }
 
  // Minimum drives needed for `target` usable TB on `size` TB drives at
@@ -40,7 +41,8 @@
   const total = totalCost(price, count)
   const fits = isValidTarget(target) && count <= bays
   const priced = isValidPrice(price) && total > 0
-  return { size, count, capacity, total, fits, priced, eligible: fits && priced }
+  const costPerTB = fits && priced ? total / capacity : null
+  return { size, count, capacity, total, costPerTB, fits, priced, eligible: fits && priced }
  }
 
  // From a list of evaluated options, pick the cheapest eligible one.
@@ -51,7 +53,16 @@
   return eligible[0] || null
  }
 
+ function electricity(watts, hours, rate) {
+  if (![watts, hours, rate].every(Number.isFinite) ||
+      watts < 0 || watts > 100000 || hours < 0 || hours > 24 || rate < 0 || rate > 100) return null
+  const annualKWh = watts * hours * 365 / 1000
+  const annual = annualKWh * rate
+  return { annualKWh, annual, monthly: annual / 12, daily: annual / 365 }
+ }
+
  const api = {
+  electricity,
   DEFAULT_PRICES,
   SIZES,
   MIN_TARGET_TB,

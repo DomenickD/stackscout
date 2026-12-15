@@ -145,5 +145,5 @@ if have_schtasks; then
  echo "To remove it: ./scripts/monitor.sh --uninstall"
 else
  echo "schtasks.exe not found (not Windows). Add this line with 'crontab -e' instead:"
- echo "0 */4 * * * STACKSCOUT_SITE_URL=$SITE_URL $NODE_BIN $TEST_JS --log"
+ echo "0 */4 * * * \"$NODE_BIN\" \"$TEST_JS\" \"$SITE_URL\" --log"
 fi

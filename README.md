@@ -5,7 +5,9 @@ Live: https://stackscout-production.up.railway.app
 A NAS drive cost calculator for homelab, self-hosting and storage buyers:
 enter a storage target, bay count and RAID level, and it finds the
 cheapest drive configuration from the prices you enter, including cost
-per usable terabyte.
+per usable terabyte. The [electricity calculator](/public/electricity.html) at
+`/electricity-calculator` estimates annual energy use and running costs.
+See [project status](agents/PROJECT_STATUS.md) and [operations](agents/AUTOMATION.md).
 
 Node.js 20+, native `node:http`, vanilla HTML/CSS/JS. No required npm
 dependencies, no build step. The example drive prices are illustrative,

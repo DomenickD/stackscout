@@ -1,6 +1,16 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-14 (deployed and verified)
+Last updated: 2026-12-15
+
+## Day 2 reconciliation
+
+- COMPLETE — public GitHub repository, main only at inspection (f0f9456), clean checkout, passing CI. Railway served the NAS tool, six sitemap pages and ordinary eBay searches. Baseline 18 local and 12 monitor tests passed.
+- PARTIALLY COMPLETE — Phase 2. This release adds /electricity-calculator (public/electricity.html and electricity.js), per-row usable TB costs and stricter price checks. No previous Phase 2 branch found. Browser-agent completion unknown.
+- NOT STARTED in this checkout — GPU and LLM calculators, ingestion, historical prices, deal pages and business analytics.
+- BLOCKED — live pricing and attribution. See MONETIZATION.md. No confirmed pending external approval.
+- REQUIRES OWNER ACTION — confirm EPN enrollment and complete any remaining agreements. Keep private account details out of this public repository.
+- Search Console showed onboarding. No Google or Bing verification tags observed. Ownership, sitemap submission, traffic and earnings remain unverified.
+- Release verification — 19/19 local tests, desktop interactions and 375px layout passed. Verify production against the current revision using AUTOMATION.md after each push.
 
 ## Production URL
 
@@ -57,18 +67,18 @@ application errors; no console errors in a live browser check.
 - Search Console / Bing Webmaster Tools site-verification meta tags on the
   homepage, injected only when `GOOGLE_SITE_VERIFICATION`/
   `BING_SITE_VERIFICATION` are set and pass a strict token-format check
-- Automated test suite (18 tests as of this writing), GitHub Actions CI
+- Automated test suite (19 local tests), GitHub Actions CI
 
 ## Known issues
 
-- None currently tracked. Check `TASKS.md` for in-progress work.
+- Example prices only. No scheduled StackScout task found on this machine. Check `TASKS.md` for in-progress work.
 
 ## Active integrations
 
 - GitHub: `https://github.com/DomenickD/stackscout` (connected, auto-deploy on push to `main`)
 - Railway: project "StackScout" (workspace: domenickd's Projects), service
   `stackscout`, production environment — live
-- eBay Partner Network: not yet applied for — ordinary (non-affiliate)
+- eBay Partner Network: approval unknown — ordinary (non-affiliate)
   eBay search links are shown until `EBAY_*` vars are set
 
 ## Required environment variables
@@ -84,21 +94,7 @@ All optional — the app runs with none of them set.
 
 See `.env.example`.
 
-## Pending manual steps (require the owner)
-
-- Apply to the eBay Partner Network at
-  https://partnernetwork.ebay.com/ (see prepared application description
-  in `DEPLOYMENT.md`)
-- Set real `EBAY_*` values as Railway service variables once approved
-  (`railway variables --set EBAY_16=...` or via the dashboard)
-- Opt in to local health monitoring:
-  `./scripts/monitor.sh --site-url https://stackscout-production.up.railway.app --install`
-  (not installed automatically)
-- Optionally set `GOOGLE_SITE_VERIFICATION`/`BING_SITE_VERIFICATION` as
-  Railway variables once you start the ownership-verification flow in
-  Search Console / Bing Webmaster Tools
-
-## Last verified test results
+## Historical deployment checks
 
 - `npm test` (local, spawns its own server) — 18/18 passing, 2026-12-14
 - `node test/test.js https://stackscout-production.up.railway.app --log`
@@ -115,7 +111,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Apply to the eBay Partner Network (owner action), then wire real
-`EBAY_*` values once approved. Otherwise, start on Priority 2 items in
-`ROADMAP.md` (organic-traffic calculators) — they don't block anything
-currently live.
+Prioritize SS-04 and SS-05. SS-06 can proceed independently. See TASKS.md for acceptance criteria.

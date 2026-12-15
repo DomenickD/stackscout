@@ -100,11 +100,68 @@ test('price reset functionality restores the documented default prices', () => {
  assert.deepEqual(calc.SIZES, [12, 16, 18, 20, 22, 24])
 })
 
+test('NAS recommendations exclude invalid amounts and show usable unit cost', () => {
+ assert.equal(calc.isValidTarget(1.5), false)
+ for (const price of [0.009, 1.001, 100000, Infinity]) assert.equal(calc.isValidPrice(price), false)
+ assert.equal(calc.isValidPrice(19.99), true)
+ const option = calc.evaluateOption(24, { target: 48, bays: 4, parity: 1, price: 210 })
+ assert.equal(option.costPerTB, 630 / 48)
+})
+
+test('electricity uses a 365-day year and handles idle and invalid inputs', () => {
+ const cost = calc.electricity(50, 24, 0.16)
+ assert.equal(cost.annualKWh, 438)
+ assert.equal(cost.annual, 70.08)
+ assert.equal(cost.monthly, 5.84)
+ assert.equal(calc.electricity(100, 0, 1).annual, 0)
+ assert.equal(calc.electricity(100, 12, 0).annual, 0)
+ for (const args of [[NaN, 24, 1], [-1, 1, 1], [1, 25, 1], [1, 1, -1]]) {
+  assert.equal(calc.electricity(...args), null)
+ }
+})
+
+// Only request known first-party paths. Never follow shopping links or redirects.
+async function checkSite (base) {
+ const pages = ['/', '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html', '/electricity-calculator']
+ const assets = ['/app.js', '/calc.js', '/electricity.js', '/style.css', '/favicon.svg']
+ async function get (path) {
+  const r = await fetch(base + path, { redirect: 'error', signal: AbortSignal.timeout(10000) })
+  assert.equal(r.status, 200, path)
+  return r.text()
+ }
+ const robots = await get('/robots.txt')
+ assert.ok(robots.includes('Sitemap: ' + base + '/sitemap.xml'))
+ assert.match(robots, /Allow: \//)
+ const xml = await get('/sitemap.xml')
+ const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1])
+ assert.deepEqual(urls.sort(), pages.map(p => base + p).sort())
+ const bodies = new Map()
+ for (const path of [...pages, ...assets]) bodies.set(path, await get(path))
+ for (const page of pages) {
+  const html = bodies.get(page)
+  assert.ok(html.includes('rel="canonical" href="' + base + page + '"'), page)
+  assert.ok(html.includes('property="og:url" content="' + base + page + '"'), page)
+  assert.match(html, /<title>[^<]+<\/title>/)
+  assert.match(html, /name="description" content="[^"]+"/)
+  for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+   const url = new URL(ref, base + page)
+   if (url.origin !== base) continue
+   assert.ok(bodies.has(url.pathname), page + ' links to ' + ref)
+   if (url.hash) assert.ok(bodies.get(url.pathname).includes('id="' + url.hash.slice(1) + '"'), ref)
+  }
+ }
+ assert.match(bodies.get('/'), /href="\/electricity-calculator"/)
+ assert.match(bodies.get('/electricity-calculator'), /src="\/electricity.js"/)
+ if (target) report('Homepage verification tags present', 'Google', bodies.get('/').includes('google-site-verification'), 'Bing', bodies.get('/').includes('msvalidate.01'))
+}
+
 // ---------- integration tests ----------
 
 if (target) {
  // Production monitor mode.
  const base = target.replace(/\/$/, '')
+
+ test('[prod] sitemap, metadata and internal links', () => checkSite(base))
 
  test('[prod] health endpoint returns ok', async () => {
   const r = await fetch(base + '/health', { signal: AbortSignal.timeout(10000) })
@@ -174,21 +231,7 @@ if (target) {
   assert.match(await r.text(), /404/)
  })
 
- test('static pages (about, faq, methodology, disclosure, privacy) are served', async () => {
-  for (const p of ['/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html']) {
-   const r = await fetch(base + p)
-   assert.equal(r.status, 200, `${p} should return 200`)
-  }
- })
-
- test('robots.txt and sitemap.xml are accessible', async () => {
-  const robots = await fetch(base + '/robots.txt')
-  assert.equal(robots.status, 200)
-  assert.match(await robots.text(), /Sitemap:/)
-  const sitemap = await fetch(base + '/sitemap.xml')
-  assert.equal(sitemap.status, 200)
-  assert.match(await sitemap.text(), /<urlset/)
- })
+ test('sitemap, metadata and internal links', () => checkSite(base))
 
  test('source archives are not exposed', async () => {
   for (const p of ['/source.zip', '/StackScout.zip']) {

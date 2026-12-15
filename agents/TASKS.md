@@ -28,21 +28,16 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | Apply search-engine site-verification meta tag support (`StackScout-verification.patch`) | COMPLETE |
 | Reorganize repo into `public/`/`src/`/`test/`/`scripts/`/`agents/` | COMPLETE |
 
-## Backlog (not started)
+## Current work
 
-See `ROADMAP.md` for the full prioritized feature list (affiliate revenue,
-organic traffic calculators, automated deal discovery, autonomous
-maintenance). Pull individual items into this table as `TODO` when work
-actually starts on them.
-
-## Blocked / needs owner action
-
-- eBay Partner Network approval — owner must apply at
-  https://partnernetwork.ebay.com/; agents must not submit the
-  application or accept the agreement.
-- Setting real `EBAY_12`..`EBAY_24` Railway variables — requires approved,
-  owner-generated affiliate links. Never invent these.
-- Installing the 4-hourly local health check
-  (`scripts/monitor.sh --install`) — owner must run this themselves;
-  agents should not install persistent scheduled tasks without explicit
-  approval.
+| ID | Status | Dependency and completion criteria |
+|---|---|---|
+| SS-01 | COMPLETE | Codex checked repository, live configuration and available account evidence. See PROJECT_STATUS.md. |
+| SS-02 | COMPLETE | Invalid prices excluded, per-TB costs shown, reset tested. |
+| SS-03 | COMPLETE | Electricity page, navigation, sitemap and first-party checks pass locally. |
+| SS-04 | BLOCKED | Owner confirms EPN approval or completes application and terms. Configure approved destinations and check disclosure and coverage without clicking. |
+| SS-05 | TODO | Confirm correct Google property, verify URL prefix, submit sitemap and record processing result. Repeat for Bing. |
+| SS-06 | TODO | Add a GPU value comparison with user-entered USD and VRAM, minimum memory filter, worked example, tests and sitemap coverage. |
+| SS-07 | BLOCKED | Confirm developer activation and production Browse permission before ingestion. Require timestamps, shipping, condition, deduplication and stale-price suppression. |
+| SS-08 | BLOCKED | Owner opt-in for persistent monitoring. Verify a scheduled run and log before marking complete. |
+| SS-09 | TODO | After SS-04/05, compare weekly search clicks with EPN clicks and confirmed commissions. Record unavailable data as unknown. |
