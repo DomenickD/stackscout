@@ -6,7 +6,7 @@ what's already live.
 
 ## Priority 1 — Affiliate revenue
 
-- eBay Partner Network integration (apply, get approved, wire up
+- eBay Partner Network integration (application received, await approval, wire up
   `EBAY_12`..`EBAY_24` as real Railway service variables)
 - Official eBay Browse API integration, subject to access approval
 - Automated hardware product discovery

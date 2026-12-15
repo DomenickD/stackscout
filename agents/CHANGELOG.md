@@ -2,6 +2,10 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-15 — Partner application
+
+- Confirmed receipt of the StackScout application. Keep ordinary search links until eBay approves the account and provides tracked destinations.
+
 ## 2026-12-15 — Power estimates and NAS comparisons
 
 - Added /electricity-calculator and linked it from the NAS tool.

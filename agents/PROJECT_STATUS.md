@@ -7,10 +7,10 @@ Last updated: 2026-12-15
 - COMPLETE — public GitHub repository, main only at inspection (f0f9456), clean checkout, passing CI. Railway served the NAS tool, six sitemap pages and ordinary eBay searches. Baseline 18 local and 12 monitor tests passed.
 - PARTIALLY COMPLETE — Phase 2. This release adds /electricity-calculator (public/electricity.html and electricity.js), per-row usable TB costs and stricter price checks. No previous Phase 2 branch found. Browser-agent completion unknown.
 - NOT STARTED in this checkout — GPU and LLM calculators, ingestion, historical prices, deal pages and business analytics.
-- BLOCKED — live pricing and attribution. See MONETIZATION.md. No confirmed pending external approval.
-- REQUIRES OWNER ACTION — confirm EPN enrollment and complete any remaining agreements. Keep private account details out of this public repository.
-- Search Console showed onboarding. No Google or Bing verification tags observed. Ownership, sitemap submission, traffic and earnings remain unverified.
-- Release verification — 19/19 local tests, desktop interactions and 375px layout passed. Verify production against the current revision using AUTOMATION.md after each push.
+- PENDING EXTERNAL APPROVAL — eBay confirmed receipt of the StackScout Partner Network application on December 15. Do not reapply. Leave links untracked during review.
+- BLOCKED — live pricing requires separate API access. See MONETIZATION.md.
+- Google Search Console lists the production URL under unfinished verification. Bing verification, traffic and earnings remain unconfirmed.
+- Release verification — fd59701 active on Railway. GitHub Actions, 19/19 local tests, 15/15 monitor tests, desktop interactions and 375px layout passed. Verify production against the current revision using AUTOMATION.md after each push.
 
 ## Production URL
 
@@ -78,7 +78,7 @@ application errors; no console errors in a live browser check.
 - GitHub: `https://github.com/DomenickD/stackscout` (connected, auto-deploy on push to `main`)
 - Railway: project "StackScout" (workspace: domenickd's Projects), service
   `stackscout`, production environment — live
-- eBay Partner Network: approval unknown — ordinary (non-affiliate)
+- eBay Partner Network: under review — ordinary (non-affiliate)
   eBay search links are shown until `EBAY_*` vars are set
 
 ## Required environment variables

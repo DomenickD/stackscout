@@ -35,8 +35,8 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | SS-01 | COMPLETE | Codex checked repository, live configuration and available account evidence. See PROJECT_STATUS.md. |
 | SS-02 | COMPLETE | Invalid prices excluded, per-TB costs shown, reset tested. |
 | SS-03 | COMPLETE | Electricity page, navigation, sitemap and first-party checks pass locally. |
-| SS-04 | BLOCKED | Owner confirms EPN approval or completes application and terms. Configure approved destinations and check disclosure and coverage without clicking. |
-| SS-05 | TODO | Confirm correct Google property, verify URL prefix, submit sitemap and record processing result. Repeat for Bing. |
+| SS-04 | BLOCKED | EPN application received December 15. Await review. After approval configure six approved destinations and check disclosure and coverage without clicking. |
+| SS-05 | IN PROGRESS | Codex located the pending Google URL-prefix property. Verify ownership, submit sitemap and record processing result. Repeat for Bing. |
 | SS-06 | TODO | Add a GPU value comparison with user-entered USD and VRAM, minimum memory filter, worked example, tests and sitemap coverage. |
 | SS-07 | BLOCKED | Confirm developer activation and production Browse permission before ingestion. Require timestamps, shipping, condition, deduplication and stale-price suppression. |
 | SS-08 | BLOCKED | Owner opt-in for persistent monitoring. Verify a scheduled run and log before marking complete. |
