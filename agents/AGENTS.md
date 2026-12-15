@@ -1,14 +1,13 @@
-# AGENTS.md — StackScout shared instructions
+# AGENTS.md — RigBadger shared instructions
 
 This is the primary instruction document for any AI agent (Codex, Claude
 Code, Gemini CLI, or other) working in this repository. `CLAUDE.md` and
 `GEMINI.md` point back here so instructions stay in one place.
 
-## What StackScout is
+## What RigBadger is
 
 An affiliate-marketing site for homelab/self-hosting/NAS/local-AI/budget
-hardware buyers. Starts with a NAS drive cost calculator; monetizes via the
-eBay Partner Network. Full business context: see the project handoff in
+hardware buyers. The public brand is RigBadger. Preserve StackScout infrastructure identifiers and the existing EPN application. See DECISIONS.md for the domain milestone. Full business context: see the project handoff in
 conversation history, or `PROJECT_STATUS.md` and `ROADMAP.md` below.
 
 ## Before you start
@@ -47,7 +46,7 @@ and GitHub Actions expect them. Root agent files point here. Keep the task board
 - **Runtime**: Node.js 20+, native `node:http` only. No framework, no
   required npm dependencies, no build step.
 - **Files served**: `public/index.html` + `public/style.css` +
-  `public/app.js` (NAS UI), electricity.html and electricity.js (power UI), `public/calc.js` (pure calculation
+  `public/app.js` (NAS UI), electricity.html and electricity.js (power UI), gpu.html and gpu.js (offers), vram.html and vram.js (inference), nav.html (server-rendered navigation), `public/calc.js` (pure calculation
   logic, shared by the browser and `test/test.js`), the static content
   pages in `public/`, `public/favicon.svg`. `robots.txt` and
   `sitemap.xml` are generated per-request in `src/server.js`, not static

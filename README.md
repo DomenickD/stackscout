@@ -1,12 +1,15 @@
-# StackScout
+# RigBadger
 
 Live: https://stackscout-production.up.railway.app
 
-A NAS drive cost calculator for homelab, self-hosting and storage buyers:
-enter a storage target, bay count and RAID level, and it finds the
-cheapest drive configuration from the prices you enter, including cost
-per usable terabyte. The [electricity calculator](/public/electricity.html) at
-`/electricity-calculator` estimates annual energy use and running costs.
+RigBadger (formerly StackScout) offers four browser-based hardware tools.
+
+- [NAS drive costs](https://stackscout-production.up.railway.app/) — compare arrays by capacity, bays and parity.
+- [LLM VRAM](https://stackscout-production.up.railway.app/vram-calculator) — estimate inference memory for Qwen2.5 or a custom model.
+- [GPU value](https://stackscout-production.up.railway.app/gpu-value-calculator) — compare up to ten offers by purchase price and cost per GB.
+- [Electricity](https://stackscout-production.up.railway.app/electricity-calculator) — estimate energy use and running costs.
+
+The existing Railway URL remains in use. See [the domain plan](agents/DECISIONS.md).
 See [project status](agents/PROJECT_STATUS.md) and [operations](agents/AUTOMATION.md).
 
 Node.js 20+, native `node:http`, vanilla HTML/CSS/JS. No required npm
@@ -47,9 +50,7 @@ server for integration tests — no running instance required first.
 See `agents/AGENTS.md` for the fuller architecture notes and
 contribution rules, `agents/PROJECT_STATUS.md` for current state, and
 `agents/ROADMAP.md` / `agents/TASKS.md` for what's planned/in flight.
-Note: since these moved out of the repo root, Claude Code/Codex/Gemini
-CLI no longer auto-load them — point an agent at `agents/AGENTS.md`
-explicitly.
+Root instructions point to the shared documents in agents/.
 
 ## Deployment
 
@@ -58,8 +59,7 @@ auto-deploys). See `agents/DEPLOYMENT.md` for setup, verification and env vars.
 
 ## Turning on commissions
 
-1. Apply at https://partnernetwork.ebay.com/ with this site, and review
-   eBay's current partner agreement and disclosure requirements.
+1. Wait for the decision on the existing StackScout application and confirm the public brand details with EPN.
 2. Once approved, generate tracked links for each drive size with eBay's
    link generator.
 3. Set them as Railway service variables: `EBAY_12`, `EBAY_16`,

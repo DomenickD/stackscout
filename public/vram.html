@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM VRAM calculator | RigBadger</title>
+<meta name="description" content="Estimate GPU memory for local inference from model size, precision and context length. See how much room the model and its conversation history need.">
+<link rel="canonical" href="{{CANONICAL}}/vram-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RigBadger">
+<meta property="og:title" content="LLM VRAM calculator | RigBadger">
+<meta property="og:description" content="Estimate GPU memory for local inference from model size, precision and context length. See how much room the model and its conversation history need.">
+<meta property="og:url" content="{{CANONICAL}}/vram-calculator">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=3">
+</head><body>
+<div class="top">{{NAV}}
+<header><div><small>LOCAL AI / MEMORY PLANNING</small><h1>LLM VRAM calculator</h1><p>Estimate GPU memory for local inference from model size, precision and context length. See how much room the model and its conversation history need.</p></div></header></div>
+<main class="tools">
+<noscript>Enable JavaScript to calculate results.</noscript>
+<section>
+<div class="row"><h2>Model and workload</h2><button id="reset">Reset</button></div>
+<p>Start with a Qwen2.5 Instruct preset or enter your own architecture below.</p>
+<div class="settings">
+<label>Model<select id="model"><option value="7">Qwen2.5 7B</option><option value="14" selected>Qwen2.5 14B</option><option value="32">Qwen2.5 32B</option><option value="custom">Custom</option></select></label>
+<label>Weight precision<select id="precision"><option value="4.5">4-bit · ~4.5 effective</option><option value="8.5">8-bit · ~8.5 effective</option><option value="16">FP16 / BF16</option><option value="32">FP32</option><option value="custom">Custom</option></select></label>
+<label>Tokens per sequence<input id="tokens" type="number" min="1" max="2097152" value="8192" required></label>
+<label>Concurrent sequences<input id="sequences" type="number" min="1" max="256" value="1" required></label>
+<label>KV cache precision<select id="cacheBits"><option value="8">8-bit</option><option value="16" selected>16-bit</option><option value="32">32-bit</option></select></label>
+<label>Runtime allowance (GiB)<input id="reserve" type="number" min="0" max="1024" step="any" value="2" required></label>
+</div>
+<details id="advanced"><summary>Model architecture and effective bits</summary>
+<div class="settings">
+<label>Parameters (billions)<input id="billions" type="number" min="0.01" max="2000" step="any" required></label>
+<label>Effective bits per weight<input id="bits" type="number" min="1" max="32" step="any" required></label>
+<label>Layers<input id="layers" type="number" min="1" max="512" required></label>
+<label>KV heads per layer<input id="heads" type="number" min="1" max="512" required></label>
+<label>Head dimension<input id="dimension" type="number" min="1" max="1024" required></label>
+</div></details>
+<div id="result" role="status"></div>
+<div id="breakdown">
+<div class="meter" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="legend"><span>Weights <b></b></span><span>KV cache <b></b></span><span>Allowance <b></b></span></div>
+<a class="compare" id="compare" href="/gpu-value-calculator">Compare GPUs →</a>
+</div>
+</section>
+<section><h2>How much VRAM do I need?</h2>
+<p>Count both prompt and output tokens. Longer conversations increase the key and value (KV) cache. For example, Qwen2.5 14B with a 16-bit cache needs 1.5 GiB for one 8,192-token sequence and 3 GiB for two. Model weights are shared.</p>
+<details><summary>How is memory calculated?</summary>
+<p>Weight bytes equal parameter count times effective bits per weight divided by eight. The 4-bit and 8-bit examples add half a bit per weight for quantization overhead. Adjust this estimate to match your file format.</p>
+<p>Cache bytes equal 2 × layers × KV heads × head dimension × tokens × sequences × bytes per cache element. Divide bytes by 1,073,741,824 for GiB. Add the runtime allowance once for temporary buffers, display use and other overhead.</p></details>
+<details><summary>Will it fit on my card?</summary>
+<p>This estimate assumes one GPU, full attention and all weights in VRAM. It excludes training, CPU offload and specialized cache layouts. Check your model’s supported context length, cache formats and actual free memory. The 2 GiB allowance is adjustable and may be too low. The comparison uses the rounded-up GiB figure as a nominal GPU GB filter.</p></details>
+<details><summary>Where do the presets come from?</summary><p>Qwen2.5 Instruct model cards and their config.json files supply the parameter counts and attention layouts. See <a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct">7B</a>, <a href="https://huggingface.co/Qwen/Qwen2.5-14B-Instruct">14B</a> and <a href="https://huggingface.co/Qwen/Qwen2.5-32B-Instruct">32B</a>.</p></details>
+</section>
+<footer>RigBadger · Calculations run in your browser. <a href="/privacy.html">Privacy</a> · <a href="/disclosure.html">Affiliate disclosure</a></footer>
+</main>
+<script src="/calc.js?v=3"></script>
+<script src="/vram.js"></script>
+</body></html>

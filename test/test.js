@@ -120,10 +120,63 @@ test('electricity uses a 365-day year and handles idle and invalid inputs', () =
  }
 })
 
+const model = { billions: 14.7, bits: 4.5, layers: 48, heads: 8, dimension: 128,
+ tokens: 8192, sequences: 1, cacheBits: 16, reserve: 2 }
+
+test('14B example accounts for weights, KV cache and runtime in binary GiB', () => {
+ const estimate = calc.inferenceMemory(model)
+ assert.equal(estimate.weights, 8268750000 / 1073741824)
+ assert.equal(estimate.cache, 1.5)
+ assert.equal(estimate.total, estimate.weights + 3.5)
+ assert.equal(estimate.minimum, 12)
+})
+
+test('concurrent requests share weights, doubling context doubles only the cache', () => {
+ const single = calc.inferenceMemory(model)
+ for (const change of [{ sequences: 2 }, { tokens: 16384 }]) {
+  const estimate = calc.inferenceMemory({ ...model, ...change })
+  assert.equal(estimate.total, single.total + 1.5)
+  assert.equal(estimate.minimum, 13)
+ }
+ assert.equal(calc.inferenceMemory({ ...model, cacheBits: 8 }).cache, 0.75)
+ assert.equal(calc.inferenceMemory({ ...model, reserve: 0 }).total, single.total - 2)
+})
+
+test('invalid model dimensions and memory assumptions produce no recommendation', () => {
+ for (const change of [{ billions: NaN }, { bits: 0 }, { dimension: 0 }, { layers: 513 },
+  { heads: 1.5 }, { tokens: -1 }, { sequences: 0 }, { reserve: Infinity }, { cacheBits: 3 }]) {
+  assert.equal(calc.inferenceMemory({ ...model, ...change }), null)
+ }
+})
+
+const offers = [{ memory: 12, price: 300 }, { memory: 16, price: 400 }, { memory: 24, price: 480 }]
+
+test('GPU comparison distinguishes minimum outlay from unit value and accepts VRAM targets', () => {
+ const result = calc.compareGPUs(offers, calc.inferenceMemory(model).minimum)
+ assert.equal(result.cheapest.index, 0)
+ assert.equal(result.value.index, 2)
+ assert.equal(result.value.unit, 20)
+ assert.equal(calc.compareGPUs(offers, 16).cheapest.index, 1)
+ assert.equal(calc.compareGPUs(offers, 25).value, undefined)
+})
+
+test('GPU ties favor lower outlay per equal unit cost and more memory at equal price', () => {
+ assert.equal(calc.compareGPUs(offers.slice(0, 2).reverse(), 0).value.memory, 12)
+ assert.equal(calc.compareGPUs([...offers, { memory: 32, price: 300 }], 0).cheapest.memory, 32)
+})
+
+test('invalid GPU offers cannot win and invalid minimums are rejected', () => {
+ for (const minimum of [NaN, -1, 1.5, 1025]) assert.equal(calc.compareGPUs(offers, minimum), null)
+ const invalid = [{ memory: 0, price: 1 }, { memory: 1.2, price: 2 },
+  { memory: 24, price: 0.001 }, { memory: 32, price: NaN }]
+ assert.equal(calc.compareGPUs(invalid, 0).value, undefined)
+ assert.equal(calc.compareGPUs(invalid.concat(offers), 0).cheapest.price, 300)
+})
+
 // Only request known first-party paths. Never follow shopping links or redirects.
 async function checkSite (base) {
- const pages = ['/', '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html', '/electricity-calculator']
- const assets = ['/app.js', '/calc.js', '/electricity.js', '/style.css', '/favicon.svg']
+ const pages = ['/', '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html', '/electricity-calculator', '/vram-calculator', '/gpu-value-calculator']
+ const assets = ['/app.js', '/calc.js', '/electricity.js', '/gpu.js', '/vram.js', '/style.css', '/favicon.svg']
  async function get (path) {
   const r = await fetch(base + path, { redirect: 'error', signal: AbortSignal.timeout(10000) })
   assert.equal(r.status, 200, path)
@@ -139,6 +192,11 @@ async function checkSite (base) {
  for (const path of [...pages, ...assets]) bodies.set(path, await get(path))
  for (const page of pages) {
   const html = bodies.get(page)
+  assert.match(html, /<title>[^<]*RigBadger<\/title>/)
+  assert.doesNotMatch(html, /{{NAV}}|{{CANONICAL}}/)
+  for (const route of ['/gpu-value-calculator', '/vram-calculator']) {
+   assert.ok(html.includes('href="' + route + '"'), page + ' missing ' + route)
+  }
   assert.ok(html.includes('rel="canonical" href="' + base + page + '"'), page)
   assert.ok(html.includes('property="og:url" content="' + base + page + '"'), page)
   assert.match(html, /<title>[^<]+<\/title>/)
@@ -152,6 +210,10 @@ async function checkSite (base) {
  }
  assert.match(bodies.get('/'), /href="\/electricity-calculator"/)
  assert.match(bodies.get('/electricity-calculator'), /src="\/electricity.js"/)
+ for (const [route, script] of [['/vram-calculator', '/vram.js'], ['/gpu-value-calculator', '/gpu.js']]) {
+  assert.ok(bodies.get(route).includes('src="' + script + '"'))
+  assert.ok(bodies.get(route).includes('src="/calc.js'))
+ }
  if (target) report('Homepage verification tags present', 'Google', bodies.get('/').includes('google-site-verification'), 'Bing', bodies.get('/').includes('msvalidate.01'))
 }
 

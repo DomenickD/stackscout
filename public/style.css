@@ -7,7 +7,43 @@ nav,header,.row,.head{display:flex;align-items:center;justify-content:space-betw
 nav{min-height:68px;padding:10px 0;border-bottom:1px solid #ffffff24;gap:16px;flex-wrap:wrap}
 nav .links{display:flex;gap:18px;flex-wrap:wrap}
 b.brand{font-size:21px;letter-spacing:-.8px;display:flex;gap:10px;align-items:center}
-.brand a{color:inherit;text-decoration:none}
+.brand a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font-size:22px}
+.tools a{color:#086859;font-weight:600}
+.tools input,.tools select{width:100%;margin-top:6px;font-size:16px;display:block}
+.tools label,.tools .score{min-width:0;overflow-wrap:anywhere}
+.tools .row{gap:14px}
+.tools .row button{flex-shrink:0}
+.tools #result{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.target{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.target label{width:180px}
+.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+details .settings{margin-top:14px}
+.offer{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr auto;gap:14px;padding:16px 10px;align-items:center;border-bottom:1px solid #dae1e6}
+.score{font-weight:650;font-size:14px}
+.win .score{color:#086859}
+#cards{margin:14px 0}
+button:disabled{opacity:.55;cursor:default}
+.tools input:invalid{border-color:#b53428}
+.meter{display:flex;overflow:hidden;border-radius:8px;height:12px;margin:22px 0 12px}
+.meter span,.legend span:before{background:#18354d}
+.meter span:nth-child(2),.legend span:nth-child(2):before{background:#0c957d}
+.meter span:last-child,.legend span:last-child:before{background:#dc9634}
+.legend{display:flex;gap:12px 28px;flex-wrap:wrap;font-size:14px;margin-bottom:20px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tools .compare:not([hidden]){display:inline-block;background:#18354d;color:white;border-radius:8px;text-decoration:none;padding:11px 16px}
+.tools .compare:hover{background:#086859}
+@media(max-width:760px){
+ nav .links{gap:10px 16px}
+ .offer,.settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .offer label:first-child,.settings label:first-child{grid-column:1/-1}
+ .offer{padding:15px 8px}
+ .target{gap:10px}
+ .tools select,.tools input{padding:8px 5px}
+}
+@media(max-width:440px){
+ .settings{grid-template-columns:1fr}
+ nav .links{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;width:100%}
+}
 nav a{color:#dae4ed;text-decoration:none;font-size:14px}
 nav a:hover,footer a:hover{text-decoration:underline}
 header{padding:32px 0 58px;position:relative}

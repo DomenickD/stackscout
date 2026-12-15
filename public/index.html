@@ -1,19 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAS drive calculator · Cost per usable TB | StackScout</title>
+<title>NAS drive calculator · Cost per usable TB | RigBadger</title>
 <meta name="description" content="Compare 12–24 TB hard drives for your NAS. Find the lowest total drive cost for your storage target, bay count and parity setup.">
 <link rel="canonical" href="{{CANONICAL}}/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="StackScout">
-<meta property="og:title" content="NAS drive calculator · Cost per usable TB | StackScout">
+<meta property="og:site_name" content="RigBadger">
+<meta property="og:title" content="NAS drive calculator · Cost per usable TB | RigBadger">
 <meta property="og:description" content="Compare 12–24 TB hard drives for your NAS. Find the lowest total drive cost for your storage target, bay count and parity setup.">
 <meta property="og:url" content="{{CANONICAL}}/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head><body>
-<div class="top"><nav><b class="brand"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#65e5c5" d="M0 8L15 1 30 8 15 15ZM0 12L15 19 30 12V17L15 24 0 17ZM0 21L15 28 30 21V25L15 32 0 25Z"/></svg>StackScout</b>
-<div class="links"><a href="/electricity-calculator">Electricity</a><a href="#guide">Buying guide</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a></div></nav>
+<div class="top">{{NAV}}
 <header><div><small>HOMELAB / STORAGE</small><h1>NAS drive calculator</h1><p>Find the cheapest set of drives that fits your storage needs. Compare total cost and price per usable terabyte.</p></div>
 <svg class="art" viewBox="0 0 330 190" aria-hidden="true">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7794ac" opacity=".5"/></pattern>
@@ -37,9 +36,9 @@
 <details><summary>What should I check on a listing?</summary><p>Match the exact model to your NAS compatibility list. Check the interface (SATA or SAS), form factor and recording technology. For RAID, look for CMR drives. Compare warranty coverage, return windows and condition, especially for recertified drives. Search results may include incompatible hardware.</p></details>
 <details><summary>How are these estimates calculated?</summary><p>Each row assumes a new array of identical drives. Divide the target by drive size, round up and add one parity drive for RAID 5 or two for RAID 6. Minimum counts are three and four respectively. No parity uses the full combined capacity. The lowest total wins, with ties favoring fewer drives.</p><p>Usable capacity here is decimal TB after parity, before filesystem overhead and reserved space. Allow extra headroom. A 48 TB array is about 43.7 TiB before formatting. Costs exclude the enclosure, power and backups. RAID cannot replace a backup. See the full <a href="/methodology.html">calculator methodology</a>.</p></details>
 </section></main>
-<footer><main>StackScout · Calculations run in your browser and are not saved. eBay handles purchases and applies its own privacy policy. This site may earn a commission from qualifying eBay purchases — see our <a href="/disclosure.html">affiliate disclosure</a>.
+<footer><main>RigBadger · Calculations run in your browser and are not saved. eBay handles purchases and applies its own privacy policy. This site may earn a commission from qualifying eBay purchases — see our <a href="/disclosure.html">affiliate disclosure</a>.
 <div class="links"><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy policy</a></div>
 </main></footer>
-<script src="/calc.js?v=2"></script>
+<script src="/calc.js?v=3"></script>
 <script src="/app.js?v=2"></script>
 </body></html>

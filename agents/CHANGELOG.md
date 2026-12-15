@@ -2,6 +2,12 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-15 — RigBadger and GPU planning
+
+- Applied the RigBadger name, badger icon and shared navigation across the site. Kept existing infrastructure and verification.
+- Added LLM memory estimates with Qwen2.5 presets, editable architecture, a memory breakdown and a direct link to compare qualifying GPU offers.
+- Added GPU purchase and per-GB comparisons, validation and tests. Extended sitemap coverage to nine pages.
+
 ## 2026-12-15 — Google Search Console
 
 - Deployed the homepage verification tag via Railway. Google verified the URL prefix and processed the sitemap successfully, discovering all seven pages.

@@ -61,7 +61,37 @@
   return { annualKWh, annual, monthly: annual / 12, daily: annual / 365 }
  }
 
+ // A full, unshared KV cache for each sequence on one GPU.
+ function inferenceMemory({ billions, bits, layers, heads, dimension, tokens, sequences, cacheBits, reserve }) {
+  const within = (n, min, max) => Number.isFinite(n) && n >= min && n <= max
+  const count = (n, max) => Number.isInteger(n) && within(n, 1, max)
+  if (!within(billions, 0.01, 2000) || !within(bits, 1, 32) ||
+      !count(layers, 512) || !count(heads, 512) || !count(dimension, 1024) ||
+      !count(tokens, 2097152) || !count(sequences, 256) ||
+      ![8, 16, 32].includes(cacheBits) || !within(reserve, 0, 1024)) return null
+  const weights = billions * 1e9 * bits / 8 / 2 ** 30
+  const cache = 2 * layers * heads * dimension * tokens * sequences * (cacheBits / 8) / 2 ** 30
+  const total = weights + cache + reserve
+  return { weights, cache, reserve, total, minimum: Math.ceil(total) }
+ }
+
+ function compareGPUs(cards, minimum) {
+  if (!Number.isInteger(minimum) || minimum < 0 || minimum > 1024) return null
+  const rows = cards.map(({ price, memory }, index) => {
+   if (!isValidPrice(price) || !Number.isInteger(memory) || memory < 1 || memory > 1024) return null
+   return { index, price, memory, unit: price / memory, fits: memory >= minimum }
+  })
+  const eligible = rows.filter(row => row?.fits)
+  const cheapest = eligible.slice().sort((a, b) => a.price - b.price || b.memory - a.memory)[0]
+  // Cross-multiply whole cents to avoid breaking exact ties on floating-point noise.
+  const value = eligible.sort((a, b) =>
+   Math.round(a.price * 100) * b.memory - Math.round(b.price * 100) * a.memory || a.price - b.price)[0]
+  return { rows, cheapest, value }
+ }
+
  const api = {
+  inferenceMemory,
+  compareGPUs,
   electricity,
   DEFAULT_PRICES,
   SIZES,

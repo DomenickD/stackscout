@@ -17,15 +17,20 @@ for (const size of sizes) {
 const PUBLIC_DIR = path.join(__dirname, '..', 'public')
 const read = name => fs.readFileSync(path.join(PUBLIC_DIR, name))
 
+const nav = read('nav.html').toString()
+const page = name => read(name).toString().replace('{{NAV}}', nav)
+
 // Pages that need {{CANONICAL}} substituted with the requesting origin.
 const htmlPages = {
- '/': read('index.html').toString(),
- '/electricity-calculator': read('electricity.html').toString(),
- '/about.html': read('about.html').toString(),
- '/faq.html': read('faq.html').toString(),
- '/methodology.html': read('methodology.html').toString(),
- '/disclosure.html': read('disclosure.html').toString(),
- '/privacy.html': read('privacy.html').toString()
+ '/': page('index.html'),
+ '/electricity-calculator': page('electricity.html'),
+ '/vram-calculator': page('vram.html'),
+ '/gpu-value-calculator': page('gpu.html'),
+ '/about.html': page('about.html'),
+ '/faq.html': page('faq.html'),
+ '/methodology.html': page('methodology.html'),
+ '/disclosure.html': page('disclosure.html'),
+ '/privacy.html': page('privacy.html')
 }
 // Search engines check the initial homepage HTML. Accept token values only.
 const verificationTags = [
@@ -39,11 +44,13 @@ if (verificationTags) {
  htmlPages['/'] = htmlPages['/'].replace('</head>', verificationTags + '</head>')
 }
 
-const notFoundPage = read('404.html').toString()
+const notFoundPage = page('404.html')
 
 const staticAssets = {
  '/style.css': ['text/css', read('style.css')],
  '/electricity.js': ['text/javascript', read('electricity.js')],
+ '/vram.js': ['text/javascript', read('vram.js')],
+ '/gpu.js': ['text/javascript', read('gpu.js')],
  '/app.js': ['text/javascript', read('app.js')],
  '/calc.js': ['text/javascript', read('calc.js')],
  '/favicon.svg': ['image/svg+xml', read('favicon.svg')],

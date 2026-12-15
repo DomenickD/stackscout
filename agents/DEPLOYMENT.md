@@ -95,9 +95,7 @@ Railway's standard resource pricing for a small Node app.
 
 ## eBay Partner Network application
 
-Apply at https://partnernetwork.ebay.com/ (owner must submit this
-themselves — no agent should submit the application or accept the
-partner agreement). Suggested application description:
+The owner submitted under StackScout. Preserve the pending application. The public site now uses RigBadger at the same URL. Historical description for reference:
 
 > StackScout (https://stackscout-production.up.railway.app) is a free
 > web tool for homelab, self-hosting and NAS storage buyers. Its NAS

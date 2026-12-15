@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU value calculator | RigBadger</title>
+<meta name="description" content="Compare the upfront cost and price per GB of graphics memory for cards that meet your VRAM target.">
+<link rel="canonical" href="{{CANONICAL}}/gpu-value-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RigBadger">
+<meta property="og:title" content="GPU value calculator | RigBadger">
+<meta property="og:description" content="Compare the upfront cost and price per GB of graphics memory for cards that meet your VRAM target.">
+<meta property="og:url" content="{{CANONICAL}}/gpu-value-calculator">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=3">
+</head><body>
+<div class="top">{{NAV}}
+<header><div><small>LOCAL AI / BUYING GUIDE</small><h1>GPU value calculator</h1><p>Compare the upfront cost and price per GB of graphics memory for cards that meet your VRAM target.</p></div></header></div>
+<main class="tools">
+<noscript>Enable JavaScript to calculate results.</noscript>
+<section>
+<div class="row"><h2>Compare offers</h2><button id="reset">Reset examples</button></div>
+<p>All starting prices are examples. Compare up to 10 offers. Enter delivered prices in USD ($0.01–$99,999), including shipping and tax. Remove examples you don’t want to compare.</p>
+<div class="target"><label>Minimum VRAM (GB)<input id="minimum" type="number" min="0" max="1024" value="12" required></label>
+<a href="/vram-calculator">Estimate VRAM for a model →</a></div>
+<div id="result" role="status"></div>
+<div id="cards"></div>
+<template id="card">
+<div class="offer">
+<label>GPU or offer<input type="text" maxlength="60"></label>
+<label>VRAM (GB)<input type="number" min="1" max="1024" required></label>
+<label>Price ($)<input type="number" min="0.01" max="99999" step="0.01" required></label>
+<div class="score"></div><button>Remove</button>
+</div>
+</template>
+<button id="add">+ Add GPU</button>
+</section>
+<section><h2>Is the lowest price per GB always the best deal?</h2>
+<p>A $300 card with 12 GB costs $25 per GB. A $480 card with 24 GB costs $20 per GB. If 12 GB is enough, the smaller card saves $180. If you need 16 GB, the 12 GB card drops out of the comparison.</p>
+<details><summary>How are the offers ranked?</summary><p>Divide each price by the card’s VRAM. Among cards meeting the minimum, equal unit costs favor the lower price. Equal purchase prices favor more memory. Identical offers keep their original order. Incomplete rows are skipped.</p></details>
+<details><summary>What else should I check?</summary><p>Memory capacity alone cannot predict tokens per second or gaming performance. Check benchmarks for your workload, runtime compatibility, warranty, power supply and cooling. Compare <a href="/electricity-calculator">electricity costs</a> for always-on builds.</p></details>
+</section>
+<footer>RigBadger · Calculations run in your browser. <a href="/privacy.html">Privacy</a> · <a href="/disclosure.html">Affiliate disclosure</a></footer>
+</main>
+<script src="/calc.js?v=3"></script>
+<script src="/gpu.js"></script>
+</body></html>

@@ -1,5 +1,7 @@
 # First commission
 
+The site now uses RigBadger. When the existing StackScout review resolves, reconcile the display name and media property with EPN before activation. Keep the Railway URL until the $20 payout milestone in DECISIONS.md.
+
 The NAS page has six eBay destinations for 12, 16, 18, 20, 22 and 24 TB drives. On December 15, /links.json returned no tracked destinations. Prices are examples. Consumer registration and a Developer Program verification request do not establish Partner Network approval or Buy API access.
 
 The owner submitted the application on December 15, 2026. The dashboard and receipt email confirm submission. Await the decision before enabling attribution. See DEPLOYMENT.md for the original application description.

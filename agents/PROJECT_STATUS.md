@@ -2,11 +2,19 @@
 
 Last updated: 2026-12-15
 
-## Day 2 reconciliation
+## Current release · RigBadger
+
+The public brand is RigBadger. Keep the existing StackScout Railway URL, GitHub repo, Google property and pending EPN application. See DECISIONS.md for the $20 received-payout milestone and migration sequence.
+
+- Four tools and nine sitemap pages. New routes /vram-calculator and /gpu-value-calculator share public/calc.js. public/nav.html is injected by src/server.js.
+- 25 local tests passed. Browser checks covered responsive layout, custom inputs, invalid values, reset and passing a memory estimate into offer comparisons.
+- The original Google submission discovered seven pages. Check discovery of the two new URLs separately.
+
+## Day 2 baseline before RigBadger
 
 - COMPLETE — public GitHub repository, main only at inspection (f0f9456), clean checkout, passing CI. Railway served the NAS tool, six sitemap pages and ordinary eBay searches. Baseline 18 local and 12 monitor tests passed.
 - PARTIALLY COMPLETE — Phase 2. This release adds /electricity-calculator (public/electricity.html and electricity.js), per-row usable TB costs and stricter price checks. No previous Phase 2 branch found. Browser-agent completion unknown.
-- NOT STARTED in this checkout — GPU and LLM calculators, ingestion, historical prices, deal pages and business analytics.
+- NOT STARTED in this checkout — ingestion, historical prices, deal pages and business analytics.
 - PENDING EXTERNAL APPROVAL — eBay confirmed receipt of the StackScout Partner Network application on December 15. Do not reapply. Leave links untracked during review.
 - BLOCKED — live pricing requires separate API access. See MONETIZATION.md.
 - Google Search Console verified the production URL prefix via HTML tag on December 15, 2026. Keep GOOGLE_SITE_VERIFICATION in Railway. Google read /sitemap.xml successfully and discovered seven pages. Indexing, Bing verification, traffic and earnings remain unconfirmed.
@@ -111,4 +119,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Monitor SS-04 for the EPN decision. SS-06 and SS-10 can proceed independently. See TASKS.md for acceptance criteria.
+Monitor SS-04 for the EPN decision. Check discovery of both new pages and complete SS-10. See TASKS.md for acceptance criteria.

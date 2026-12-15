@@ -1,8 +1,10 @@
 # ROADMAP.md
 
-Future development backlog for StackScout, in priority order. None of this
+Future development backlog for RigBadger, in priority order. None of this
 blocks the initial production deployment — see `PROJECT_STATUS.md` for
 what's already live.
+
+See DECISIONS.md for the $20 payout threshold before considering RigBadger.com.
 
 ## Priority 1 — Affiliate revenue
 
@@ -18,11 +20,11 @@ what's already live.
 
 ## Priority 2 — Organic traffic
 
-- LLM VRAM requirements calculator
+- LLM VRAM requirements calculator (implemented, SS-11)
 - NAS RAID capacity calculator (extend current one: more RAID levels,
   SHR/ZFS-style options)
 - Home server electricity cost calculator (implemented, SS-03)
-- GPU price-per-GB-of-VRAM calculator
+- GPU price-per-GB-of-VRAM calculator (implemented, SS-06)
 - Local AI vs. cloud API cost calculator
 - Mini PC comparison tool
 - Extend the electricity calculator for multi-device scenarios if demand warrants
