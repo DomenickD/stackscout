@@ -89,7 +89,43 @@
   return { rows, cheapest, value }
  }
 
+ const cents = price => Math.round(price * 100)
+ const optionalCost = price => price === 0 || isValidPrice(price)
+
+ function driveLot({ count, size, failed, bid, fees, single }) {
+  if (!Number.isInteger(count) || count < 1 || count > 1000 ||
+      !Number.isFinite(size) || size < 0.01 || size > 1000 || !isValidPrice(size) ||
+      !Number.isInteger(failed) || failed < 0 || failed > count ||
+      !isValidPrice(bid) || !optionalCost(fees) || !isValidPrice(single)) return null
+  const total = cents(bid) + cents(fees)
+  function scenario(losses) {
+   const working = count - losses
+   const capacity = working * Math.round(size * 100) / 100
+   const value = working * cents(single)
+   const ceiling = value - cents(fees)
+   return { losses, working, capacity, savings: (value - total) / 100,
+    maxBid: ceiling > 0 ? ceiling / 100 : null,
+    perDrive: working ? total / (100 * working) : null,
+    perTB: working ? total / (100 * capacity) : null }
+  }
+  const limit = count - Math.ceil(total / cents(single))
+  // Always show both extremes and the rows on either side of break-even.
+  const points = new Set([0, count, failed, failed - 1, failed + 1, limit, limit + 1])
+  const scenarios = [...points].filter(n => n >= 0 && n <= count).sort((a,b) => a - b).map(scenario)
+  return { ...scenario(failed), total: total / 100, limit, scenarios }
+ }
+
+ function miniPC({ kit, ram, ssd, os, extras, complete }) {
+  if (!isValidPrice(kit) || !isValidPrice(complete) || ![ram, ssd, os, extras].every(optionalCost)) return null
+  const parts = [ram, ssd, os, extras].reduce((sum, price) => sum + cents(price), 0)
+  const built = cents(kit) + parts
+  return { built: built / 100, parts: parts / 100, complete,
+   savings: (cents(complete) - built) / 100, budget: (cents(complete) - cents(kit)) / 100 }
+ }
+
  const api = {
+  driveLot,
+  miniPC,
   inferenceMemory,
   compareGPUs,
   electricity,

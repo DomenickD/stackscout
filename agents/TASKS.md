@@ -46,5 +46,6 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | SS-15 | COMPLETE | Private Browse adapter, ranking, expiry, synthetic demo and preview tested offline. See DEALS.md. |
 | SS-16 | BLOCKED | With sandbox access, validate the Browse response shape and check sample exclusions. Keep real inventory private until SS-07 and a display review. |
 | SS-07 | BLOCKED | Confirm developer activation and production Browse permission before ingestion. Require timestamps, shipping, condition, deduplication and stale-price suppression. |
-| SS-08 | BLOCKED | Owner opt-in for persistent monitoring. Verify a scheduled run and log before marking complete. |
+| SS-08 | IN PROGRESS | Owner approved GitHub monitoring. Verify a cron-triggered run in Actions before marking complete. |
 | SS-09 | TODO | After SS-04/05, compare weekly search clicks with EPN clicks and confirmed commissions. Record unavailable data as unknown. |
+| SS-17 | COMPLETE | Both buying tools, navigation, sitemap, offline tests and browser checks complete. Scheduled follow-up in SS-08. |

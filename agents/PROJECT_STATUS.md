@@ -4,6 +4,10 @@ Last updated: 2026-12-15
 
 ## Current release · RigBadger
 
+SS-17 adds /hard-drive-lot-calculator and /mini-pc-cost-calculator. Six tools and eleven sitemap entries. Local checks passed (43 tests, both new tools at 320, 375 and 1280 pixels, all six example results in Chrome). Public GitHub monitoring is configured on push, manual dispatch and every six hours. Check Actions for live results. The new search links are untracked. EPN and live Browse access are separate.
+
+## Previous release
+
 Private development milestone SS-15 is complete. All 38 local tests passed, including the offline deal engine. See [DEALS.md](DEALS.md). No live API calls, historical data, public deals page or scheduled ingestion. Real eBay responses still require validation. The last verified public release is 78f9841 with 21 passing production checks.
 
 The public brand is RigBadger. Keep the existing StackScout Railway URL, GitHub repo, Google property and pending EPN application. See DECISIONS.md for the $20 received-payout milestone and migration sequence.
@@ -121,4 +125,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Validate the Browse adapter in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07). While waiting, check search discovery (SS-14) and Bing (SS-10).
+Confirm the first scheduled production run (SS-08) and search discovery for all six tools (SS-14). Validate Browse in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07).

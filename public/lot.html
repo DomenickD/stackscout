@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Used hard drive lot calculator | RigBadger</title>
+<meta name="description" content="Find your maximum bid for a batch of used drives. See how failures change the price per working drive and per TB.">
+<link rel="canonical" href="{{CANONICAL}}/hard-drive-lot-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RigBadger">
+<meta property="og:title" content="Used hard drive lot calculator | RigBadger">
+<meta property="og:description" content="Find your maximum bid for a batch of used drives. See how failures change the price per working drive and per TB.">
+<meta property="og:url" content="{{CANONICAL}}/hard-drive-lot-calculator">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=4">
+</head><body>
+<div class="top">{{NAV}}
+<header><div><small>STORAGE / USED HARDWARE</small><h1>Used hard drive lot calculator</h1><p>Find your maximum bid for a batch of used drives. See how failures change the price per working drive and per TB.</p></div></header></div>
+<main class="tools buying">
+<noscript>Enable JavaScript to calculate results.</noscript>
+<section>
+<div class="row"><h2>Price a drive lot</h2><button id="reset">Reset examples</button></div>
+<p>Starting values are examples in USD. Use equal-size drives and a comparable single-drive price. Enter fixed costs for the whole lot.</p>
+<div class="settings" id="lot">
+<label>Drives in lot<input type="number" name="count" value="10" min="1" max="1000" step="1" required></label>
+<label>TB per drive<input type="number" name="size" value="16" min="0.01" max="1000" step="0.01" required></label>
+<label>Assumed failures<input type="number" name="failed" value="2" min="0" max="1000" step="1" required></label>
+<label>Lot bid ($)<input type="number" name="bid" value="900" min="0.01" max="99999" step="0.01" required></label>
+<label>Shipping, tax & fees ($)<input type="number" name="fees" value="50" min="0" max="99999" step="0.01" required></label>
+<label>One tested drive, delivered ($)<input type="number" name="single" value="135" min="0.01" max="99999" step="0.01" required></label>
+</div>
+<div id="result" role="status"></div>
+<div id="breakdown" hidden>
+<table><caption>Failure scenarios at this bid</caption>
+<thead><tr><th>Failed</th><th>Working</th><th>Cost each</th><th>Savings</th></tr></thead>
+<tbody></tbody></table>
+<p>Highlighted row shows your assumption. Negative savings mean buying individually costs less.</p>
+</div>
+</section>
+<section><h2>When does the lot stop saving money?</h2>
+<p>At $950 delivered for ten drives, eight working units cost $118.75 each. With seven, that rises to $135.71 each. A tested $135 alternative is then cheaper.</p>
+<details><summary>How is the maximum bid calculated?</summary><p>Multiply the number of working drives by the delivered alternative price and subtract fixed lot costs. Recheck fees if the bid changes. Failed drives have no resale value in this estimate. These scenarios do not predict reliability.</p></details>
+<p>Check warranties, return windows and SATA or SAS compatibility. Compare <a href="/">drive sizes and usable NAS capacity</a>.</p>
+<a class="compare" href="https://www.ebay.com/sch/i.html?_nkw=hard+drive+lot" target="_blank" rel="sponsored noopener">Search drive lots on eBay →</a>
+</section>
+<footer>RigBadger · Calculations run in your browser. <a href="/privacy.html">Privacy</a> · <a href="/disclosure.html">Affiliate disclosure</a></footer>
+</main>
+<script src="/calc.js?v=4"></script>
+<script src="/buying.js"></script>
+</body></html>

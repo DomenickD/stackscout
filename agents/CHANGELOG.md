@@ -2,6 +2,10 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-15 — Used drive lots and mini PCs
+
+Added two browser-only buying calculators and ordinary marketplace search links. Added regression tests, six-tool Chrome checks and a public-repository production monitor with bounded retries. No live price ingestion or affiliate activation.
+
 ## 2026-12-15 — Private deal discovery
 
 - Added a bounded eBay Browse client, four model searches and comparisons including fixed shipping.

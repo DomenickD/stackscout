@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini PC cost calculator | RigBadger</title>
+<meta name="description" content="Is a barebones mini PC cheaper? Add memory, storage and a system license to compare the finished cost with a prebuilt PC.">
+<link rel="canonical" href="{{CANONICAL}}/mini-pc-cost-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RigBadger">
+<meta property="og:title" content="Mini PC cost calculator | RigBadger">
+<meta property="og:description" content="Is a barebones mini PC cheaper? Add memory, storage and a system license to compare the finished cost with a prebuilt PC.">
+<meta property="og:url" content="{{CANONICAL}}/mini-pc-cost-calculator">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=4">
+</head><body>
+<div class="top">{{NAV}}
+<header><div><small>HOME LAB / BUYING GUIDE</small><h1>Mini PC cost calculator</h1><p>Is a barebones mini PC cheaper? Add memory, storage and a system license to compare the finished cost with a prebuilt PC.</p></div></header></div>
+<main class="tools buying">
+<noscript>Enable JavaScript to calculate results.</noscript>
+<section>
+<div class="row"><h2>Compare two builds</h2><button id="reset">Reset examples</button></div>
+<p>Starting values are examples in USD. Enter delivered prices including tax. Use $0 for compatible parts you already own or a free OS.</p>
+<div class="settings" id="mini">
+<label>Barebones kit ($)<input type="number" name="kit" value="280" min="0.01" max="99999" step="0.01" required></label>
+<label>Complete PC ($)<input type="number" name="complete" value="460" min="0.01" max="99999" step="0.01" required></label>
+<label>Memory ($)<input type="number" name="ram" value="75" min="0" max="99999" step="0.01" required></label>
+<label>Storage ($)<input type="number" name="ssd" value="65" min="0" max="99999" step="0.01" required></label>
+<label>OS license ($)<input type="number" name="os" value="0" min="0" max="99999" step="0.01" required></label>
+<label>Other kit costs ($)<input type="number" name="extras" value="10" min="0" max="99999" step="0.01" required></label>
+</div>
+<div id="result" role="status"></div>
+<div id="breakdown" hidden>
+<table><caption>Upfront cost by option</caption>
+<thead><tr><th>Option</th><th>Base</th><th>Extras</th><th>Total</th></tr></thead>
+<tbody></tbody></table>
+<p>Highlight shows the cheaper option. Include any necessary upgrades in the complete PC price.</p>
+</div>
+</section>
+<section><h2>How much can I spend on parts?</h2>
+<p>A $460 complete PC leaves $180 for parts on a $280 kit. If memory, storage and other costs total $150, the kit saves $30. A $50 license would put it $20 over.</p>
+<details><summary>What belongs in other kit costs?</summary><p>Include missing accessories, cooling, a power adapter or assembly costs. Compare equivalent CPUs, RAM and storage. Check memory type, SSD slots, license transfer rights and warranty coverage before ordering.</p></details>
+<p>Planning an always-on server? Compare <a href="/electricity-calculator">running costs</a> too.</p>
+<a class="compare" href="https://www.ebay.com/sch/i.html?_nkw=barebones+mini+pc" target="_blank" rel="sponsored noopener">Search barebones kits on eBay →</a>
+<a class="compare" href="https://www.ebay.com/sch/i.html?_nkw=mini+pc+ram+ssd" target="_blank" rel="sponsored noopener">Search complete PCs on eBay →</a>
+</section>
+<footer>RigBadger · Calculations run in your browser. <a href="/privacy.html">Privacy</a> · <a href="/disclosure.html">Affiliate disclosure</a></footer>
+</main>
+<script src="/calc.js?v=4"></script>
+<script src="/buying.js"></script>
+</body></html>

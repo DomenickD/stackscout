@@ -86,6 +86,19 @@ summary{cursor:pointer;font-weight:650}
 .page section{max-width:760px}
 .page h2{margin-top:4px}
 .page ul{color:#536477;padding-left:20px}
+.buying table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.buying caption{text-align:left;font-weight:700;margin:20px 0 8px}
+.buying th,.buying td{padding:10px 8px;text-align:right;border-bottom:1px solid #dae1e6;overflow-wrap:anywhere}
+.buying tr>:first-child{text-align:left}
+.buying th{background:#f3f6f9;color:#526273}
+.buying .win{color:#086859;font-weight:700;box-shadow:inset 3px 0 #0c957d}
+.buying .compare{margin:4px 6px 0 0}
+@media(max-width:540px){
+ .buying table{table-layout:fixed;font-size:13px}
+ .buying th,.buying td{padding:9px 3px}
+ .buying .settings{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ .buying .settings label:first-child{grid-column:auto}
+}
 .notfound{text-align:center;padding:70px 0}
 .notfound h1{font-size:clamp(40px,8vw,72px);margin-bottom:4px;color:#101f31}
 @media(max-width:760px){

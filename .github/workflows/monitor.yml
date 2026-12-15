@@ -1,0 +1,50 @@
+name: RigBadger production
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: rigbadger-production
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run offline regression tests
+        run: npm test
+      - name: Check that Chrome calculates all six examples locally
+        run: |
+          npm start &
+          curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/health
+          for path in / /{electricity,vram,gpu-value,hard-drive-lot,mini-pc-cost}-calculator; do
+            echo "Checking $path"
+            timeout 30 google-chrome --headless --disable-background-networking --dump-dom "http://127.0.0.1:3000$path" > "$RUNNER_TEMP/render.html"
+            grep -Eq 'id="result"[^>]*><b>[^<]+' "$RUNNER_TEMP/render.html"
+          done
+      - name: Verify production with bounded retries for Railway startup
+        env:
+          CHECK_RELEASE: '1'
+        run: |
+          for delay in 0 30 60 90; do
+            sleep "$delay"
+            if node test/test.js https://stackscout-production.up.railway.app; then
+              echo "Production checks passed for $GITHUB_SHA on attempt after ${delay}s delay." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "::error::Production failed repeated checks. Inspect Railway deployment and the first failing test."
+          exit 1

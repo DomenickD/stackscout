@@ -175,10 +175,52 @@ test('invalid GPU offers cannot win and invalid minimums are rejected', () => {
  assert.equal(calc.compareGPUs(invalid.concat(offers), 0).cheapest.price, 300)
 })
 
+const lot = { count: 10, size: 16, failed: 2, bid: 900, fees: 50, single: 135 }
+const pc = { kit: 280, ram: 75, ssd: 65, os: 0, extras: 10, complete: 460 }
+
+test('drive lot accounts for fixed costs and crosses break-even at three failures', () => {
+ const r = calc.driveLot(lot)
+ assert.deepEqual([r.total, r.capacity, r.perDrive, r.perTB, r.savings, r.maxBid, r.limit],
+  [950, 128, 118.75, 950 / 128, 130, 1030, 2])
+ assert.equal(r.scenarios.find(s => s.losses === 3).savings, -5)
+ assert.deepEqual(r.scenarios.map(s => s.losses), [0, 1, 2, 3, 10])
+})
+
+test('drive lot handles zero working drives, excessive fees and exact ties', () => {
+ const r = calc.driveLot({ ...lot, failed: 10 })
+ assert.deepEqual([r.capacity, r.perTB, r.perDrive, r.maxBid, r.savings], [0, null, null, null, -950])
+ assert.equal(calc.driveLot({ ...lot, fees: 1080 }).maxBid, null)
+ assert.equal(calc.driveLot({ ...lot, bid: 1030 }).savings, 0)
+ assert.equal(calc.driveLot({ ...lot, count: 1, failed: 0, size: 0.5, fees: 0 }).perTB, 1800)
+})
+
+test('invalid lot assumptions are rejected', () => {
+ for (const change of [{count:0}, {count:1001}, {size:NaN}, {failed:-1}, {failed:0.2},
+  {failed:11}, {bid:0}, {single:0}, {fees:-1}, {bid:1.001}]) {
+  assert.equal(calc.driveLot({ ...lot, ...change }), null)
+ }
+})
+
+test('mini PC compares equivalent delivered totals, upgrades and reused parts', () => {
+ assert.deepEqual(calc.miniPC(pc), {built:430, parts:150, complete:460, savings:30, budget:180})
+ assert.equal(calc.miniPC({ ...pc, os:50 }).savings, -20)
+ assert.equal(calc.miniPC({ ...pc, ram:0, ssd:0, extras:0 }).savings, 180)
+ assert.equal(calc.miniPC({ ...pc, kit:0.1, ram:0.2, ssd:0, extras:0, complete:0.3 }).savings, 0)
+})
+
+test('mini PC requires real base prices and nonnegative cent amounts', () => {
+ for (const change of [{kit:0}, {complete:Infinity}, {ram:NaN}, {ssd:-1}, {os:1.234}, {extras:null}]) {
+  assert.equal(calc.miniPC({ ...pc, ...change }), null)
+ }
+})
+
 // Only request known first-party paths. Never follow shopping links or redirects.
 async function checkSite (base) {
- const pages = ['/', '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html', '/electricity-calculator', '/vram-calculator', '/gpu-value-calculator']
- const assets = ['/app.js', '/calc.js', '/electricity.js', '/gpu.js', '/vram.js', '/style.css', '/favicon.svg']
+ const tools = { '/': '/app.js', '/electricity-calculator': '/electricity.js',
+  '/vram-calculator': '/vram.js', '/gpu-value-calculator': '/gpu.js',
+  '/hard-drive-lot-calculator': '/buying.js', '/mini-pc-cost-calculator': '/buying.js' }
+ const pages = [...Object.keys(tools), '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html']
+ const assets = [...new Set(Object.values(tools)), '/calc.js', '/style.css', '/favicon.svg']
  async function get (path) {
   const r = await fetch(base + path, { redirect: 'error', signal: AbortSignal.timeout(10000) })
   assert.equal(r.status, 200, path)
@@ -196,7 +238,7 @@ async function checkSite (base) {
   const html = bodies.get(page)
   assert.match(html, /<title>[^<]*RigBadger<\/title>/)
   assert.doesNotMatch(html, /{{NAV}}|{{CANONICAL}}/)
-  for (const route of ['/gpu-value-calculator', '/vram-calculator']) {
+  for (const route of Object.keys(tools)) {
    assert.ok(html.includes('href="' + route + '"'), page + ' missing ' + route)
   }
   assert.ok(html.includes('rel="canonical" href="' + base + page + '"'), page)
@@ -205,16 +247,26 @@ async function checkSite (base) {
   assert.match(html, /name="description" content="[^"]+"/)
   for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
    const url = new URL(ref, base + page)
+   if (url.hostname === 'www.ebay.com') {
+    assert.equal(url.protocol, 'https:')
+    assert.equal(url.pathname, '/sch/i.html')
+    assert.ok(url.searchParams.get('_nkw'))
+   }
    if (url.origin !== base) continue
    assert.ok(bodies.has(url.pathname), page + ' links to ' + ref)
    if (url.hash) assert.ok(bodies.get(url.pathname).includes('id="' + url.hash.slice(1) + '"'), ref)
   }
  }
- assert.match(bodies.get('/'), /href="\/electricity-calculator"/)
- assert.match(bodies.get('/electricity-calculator'), /src="\/electricity.js"/)
- for (const [route, script] of [['/vram-calculator', '/vram.js'], ['/gpu-value-calculator', '/gpu.js']]) {
-  assert.ok(bodies.get(route).includes('src="' + script + '"'))
+ for (const [route, script] of Object.entries(tools)) {
+  assert.ok(bodies.get(route).includes('src="' + script), route)
   assert.ok(bodies.get(route).includes('src="/calc.js'))
+ }
+ if (process.env.CHECK_RELEASE === '1') {
+  for (const asset of assets) {
+   const local = fs.readFileSync(path.join(ROOT_DIR, 'public', asset), 'utf8')
+   assert.ok(local.replaceAll('\r\n', '\n') === bodies.get(asset).replaceAll('\r\n', '\n'), asset + ' differs from release')
+  }
+  assert.match(bodies.get('/'), /name="google-site-verification"/)
  }
  if (target) report('Homepage verification tags present', 'Google', bodies.get('/').includes('google-site-verification'), 'Bing', bodies.get('/').includes('msvalidate.01'))
 }
@@ -243,6 +295,13 @@ if (target) {
   const r = await fetch(base + '/links.json', { signal: AbortSignal.timeout(10000) })
   assert.equal(r.status, 200)
   const links = await r.json()
+  for (const [size, href] of Object.entries(links)) {
+   assert.ok(calc.SIZES.includes(Number(size)))
+   const url = new URL(href)
+   assert.equal(url.protocol, 'https:')
+   assert.ok(['www.ebay.com', 'ebay.us', 'ebay.com', 'rover.ebay.com'].includes(url.hostname))
+   assert.ok(!url.username && !url.password)
+  }
   report('Site healthy.', Object.keys(links).length, 'configured affiliate links. Attribution requires manual verification.')
  })
 
