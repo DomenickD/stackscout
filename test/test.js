@@ -214,12 +214,41 @@ test('mini PC requires real base prices and nonnegative cent amounts', () => {
  }
 })
 
+const guides = ["/guides/100tb-nas","/guides/used-hard-drive-lots","/guides/barebones-vs-prebuilt-mini-pc"]
+const retailerLinks = new Set([
+ "https://www.newegg.com/p/pl?d=NAS+Hard+Drives",
+ "https://www.bhphotovideo.com/c/buy/internal-hard-drives/ci/6525/cp/42179%2B6525",
+ "https://www.newegg.com/Mini-PC-Mini-Barebones/Category/ID-3"
+])
+
+test('guide tables match the calculator results', () => {
+ const rows = guides.map(route => {
+  const file = path.join(ROOT_DIR, 'public', path.basename(route) + '.html')
+  return Array.from(fs.readFileSync(file, 'utf8').matchAll(/<tr[^>]*>(<td>.*)<\/tr>/g),
+   m => [...m[1].matchAll(/<td>([^<]*)<\/td>/g)].map(c => c[1]))
+ })
+ const price = (n, digits = 0) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+ assert.deepEqual(rows[0], [18,20,22,24].map(size => {
+  const p = calc.DEFAULT_PRICES[size]
+  const r = calc.evaluateOption(size, {target:100, bays:8, parity:2, price:p})
+  return [r.count + ' × ' + size + ' TB', r.capacity + ' TB', price(p), price(r.total)]
+ }))
+ assert.deepEqual(rows[1], [0,1,2,3].map(failed => {
+  const r = calc.driveLot({ ...lot, failed })
+  return [String(r.working), price(r.perDrive, 2), price(r.savings), price(r.maxBid)]
+ }))
+ assert.deepEqual(rows[2].map(row => row.slice(1)), [{}, {os:50}, {os:50, ssd:0}].map(change => {
+  const r = calc.miniPC({ ...pc, ...change })
+  return [price(r.parts), price(r.built), price(r.savings)]
+ }))
+})
+
 // Only request known first-party paths. Never follow shopping links or redirects.
 async function checkSite (base) {
  const tools = { '/': '/app.js', '/electricity-calculator': '/electricity.js',
   '/vram-calculator': '/vram.js', '/gpu-value-calculator': '/gpu.js',
   '/hard-drive-lot-calculator': '/buying.js', '/mini-pc-cost-calculator': '/buying.js' }
- const pages = [...Object.keys(tools), '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html']
+ const pages = [...Object.keys(tools), ...guides, '/about.html', '/faq.html', '/methodology.html', '/disclosure.html', '/privacy.html']
  const assets = [...new Set(Object.values(tools)), '/calc.js', '/style.css', '/favicon.svg']
  async function get (path) {
   const r = await fetch(base + path, { redirect: 'error', signal: AbortSignal.timeout(10000) })
@@ -245,8 +274,15 @@ async function checkSite (base) {
   assert.ok(html.includes('property="og:url" content="' + base + page + '"'), page)
   assert.match(html, /<title>[^<]+<\/title>/)
   assert.match(html, /name="description" content="[^"]+"/)
+  if (guides.includes(page)) {
+   assert.ok(bodies.get('/').includes('href="' + page + '"'))
+   assert.match(html, /Illustrative USD prices/)
+   assert.match(html, /earns no commission/)
+   assert.match(html, /href="https:\/\/www.newegg.com\//)
+  }
   for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
    const url = new URL(ref, base + page)
+   if (guides.includes(page) && url.origin !== base) assert.ok(retailerLinks.has(ref), ref)
    if (url.hostname === 'www.ebay.com') {
     assert.equal(url.protocol, 'https:')
     assert.equal(url.pathname, '/sch/i.html')

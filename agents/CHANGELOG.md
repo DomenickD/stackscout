@@ -2,6 +2,10 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-18 — Buying guides
+
+Added original guides on 100 TB NAS sizing, partial use of secondhand lots and mini PC configurations. Guide tables are checked against calculator functions. Added a fixed NAS example and untracked shopping references. Confirmed scheduled monitoring.
+
 ## 2026-12-15 — Used drive lots and mini PCs
 
 Added two browser-only buying calculators and ordinary marketplace search links. Added regression tests, six-tool Chrome checks and a public-repository production monitor with bounded retries. No live price ingestion or affiliate activation.

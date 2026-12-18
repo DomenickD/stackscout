@@ -1,8 +1,14 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-15
+Last updated: 2026-12-18
 
 ## Current release · RigBadger
+
+SS-18 adds three buyer guides, a 100 TB preset and ordinary Newegg and B&H links. Six tools, fourteen sitemap URLs. Tested 44 local checks plus Chrome at widths of 320, 375 and 1280. No new affiliate tracking. Three scheduled GitHub runs passed. Device-local AI reviews are separate from GitHub.
+
+Dec 18 baseline before guides: Google read 11 URLs Dec 17. Both newest tools discovered but not indexed. Zero impressions and clicks reported through Dec 16. EPN decision unconfirmed.
+
+## Calculator release
 
 SS-17 adds /hard-drive-lot-calculator and /mini-pc-cost-calculator. Six tools and eleven sitemap entries. Local checks passed (43 tests, both new tools at 320, 375 and 1280 pixels, all six example results in Chrome). Public GitHub monitoring is configured on push, manual dispatch and every six hours. Check Actions for live results. The new search links are untracked. EPN and live Browse access are separate.
 
@@ -125,4 +131,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Confirm the first scheduled production run (SS-08) and search discovery for all six tools (SS-14). Validate Browse in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07).
+Review discovery and indexing (SS-20, SS-14). Track enrollment separately (SS-19). Validate Browse in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07).

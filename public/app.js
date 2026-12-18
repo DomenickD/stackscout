@@ -5,6 +5,11 @@ const sizes = calc.SIZES
 const prices = calc.DEFAULT_PRICES
 
 for (let i = 1; i <= 12; i++) by('bays').add(new Option(i + (i === 1 ? ' bay' : ' bays'), i, false, i === 4))
+if (new URLSearchParams(location.search).get('example') === '100tb') {
+ by('goal').value = '100'
+ by('bays').value = '8'
+ by('raid').value = '2'
+}
 
 for (const s of sizes) {
  by('rows').insertAdjacentHTML('beforeend', `<div class="grid drive" id="r${s}"><strong>${s} TB</strong><label>$ <input aria-label="${s} TB price" id="p${s}" type="number" min="0.01" max="99999" step=".01" value="${prices[s]}"></label><span><em>Drives</em><b></b></span><span><em>Usable TB</em><b></b></span><span><em>Total cost</em><b></b><small></small></span><a href="https://www.ebay.com/sch/i.html?_nkw=${s}TB+NAS+SATA+CMR+HDD" target="_blank" rel="noopener sponsored" aria-label="Search eBay for ${s} TB drives">eBay &#8599;</a></div>`)
