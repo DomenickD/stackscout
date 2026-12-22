@@ -274,6 +274,13 @@ async function checkSite (base) {
   assert.ok(html.includes('property="og:url" content="' + base + page + '"'), page)
   assert.match(html, /<title>[^<]+<\/title>/)
   assert.match(html, /name="description" content="[^"]+"/)
+  assert.ok(html.includes('href="/privacy.html"'), page + ' missing privacy link')
+  if (page === '/privacy.html') {
+   assert.match(html, /Rakuten Advertising/)
+   assert.match(html, /opt out of a referral/)
+   assert.match(html, /Global Privacy Control/)
+   assert.doesNotMatch(html, /<(script|iframe)\b/i)
+  }
   if (page === '/faq.html') {
    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
    for (const path of [...Object.keys(tools), ...guides]) assert.ok(main.includes('href="' + path + '"'), 'FAQ missing ' + path)

@@ -4,6 +4,8 @@ Human-readable change history. Newest first.
 
 ## 2026-12-22
 
+Added a privacy link to navigation and explained referral tracking, direct shopping, browser controls and private data precautions. Added checks for policy visibility and script-free privacy content.
+
 Added the eight-bay RAID 6 example to the used drive guide, expanded the FAQ and tested contextual links to all six tools and three guides.
 
 ## 2026-12-18 — Buying guides

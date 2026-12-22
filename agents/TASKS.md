@@ -53,3 +53,4 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | SS-19 | BLOCKED | Publisher enrollment requires owner identity, agreements and tax steps. No tracking before approval. |
 | SS-20 | COMPLETE | Dec 21 review found 14 sitemap URLs and one indexed guide. |
 | SS-21 | COMPLETE | Added FAQ and drive guide links and verified the storage example. |
+| SS-22 | COMPLETE | Added privacy navigation, affiliate data flows and opt-out choices without enabling tracking. |
