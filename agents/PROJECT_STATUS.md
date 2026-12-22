@@ -1,8 +1,10 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 ## Current release · RigBadger
+
+SS-21 links the FAQ to all tools and guides and adds a 100 TB example to the used drive guide. All 44 tests passed, both pages checked in Chrome. Google read all 14 sitemap entries Dec 21.
 
 SS-18 adds three buyer guides, a 100 TB preset and ordinary Newegg and B&H links. Six tools, fourteen sitemap URLs. Tested 44 local checks plus Chrome at widths of 320, 375 and 1280. No new affiliate tracking. Three scheduled GitHub runs passed. Device-local AI reviews are separate from GitHub.
 
@@ -131,4 +133,4 @@ See `.env.example`.
 
 ## Recommended next task
 
-Review discovery and indexing (SS-20, SS-14). Track enrollment separately (SS-19). Validate Browse in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07).
+Recheck calculator indexing and search impressions at the next weekly review. Track enrollment separately (SS-19). Validate Browse in sandbox when keys are available (SS-16). Confirm production permission separately (SS-07).

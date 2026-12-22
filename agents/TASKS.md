@@ -51,4 +51,5 @@ done. Add new tasks as they come up instead of letting work go untracked.
 | SS-17 | COMPLETE | Both buying tools, navigation, sitemap, offline tests and browser checks complete. Scheduled follow-up in SS-08. |
 | SS-18 | COMPLETE | Three tested guides, ordinary Newegg and B&H links, scheduled oversight and application preparation. |
 | SS-19 | BLOCKED | Publisher enrollment requires owner identity, agreements and tax steps. No tracking before approval. |
-| SS-20 | TODO | Check Google discovery of the three guide URLs and compare impressions on the next weekly review. |
+| SS-20 | COMPLETE | Dec 21 review found 14 sitemap URLs and one indexed guide. |
+| SS-21 | COMPLETE | Added FAQ and drive guide links and verified the storage example. |

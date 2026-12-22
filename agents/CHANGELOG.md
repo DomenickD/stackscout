@@ -2,6 +2,10 @@
 
 Human-readable change history. Newest first.
 
+## 2026-12-22
+
+Added the eight-bay RAID 6 example to the used drive guide, expanded the FAQ and tested contextual links to all six tools and three guides.
+
 ## 2026-12-18 — Buying guides
 
 Added original guides on 100 TB NAS sizing, partial use of secondhand lots and mini PC configurations. Guide tables are checked against calculator functions. Added a fixed NAS example and untracked shopping references. Confirmed scheduled monitoring.

@@ -274,6 +274,11 @@ async function checkSite (base) {
   assert.ok(html.includes('property="og:url" content="' + base + page + '"'), page)
   assert.match(html, /<title>[^<]+<\/title>/)
   assert.match(html, /name="description" content="[^"]+"/)
+  if (page === '/faq.html') {
+   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+   for (const path of [...Object.keys(tools), ...guides]) assert.ok(main.includes('href="' + path + '"'), 'FAQ missing ' + path)
+  }
+  if (page === '/guides/used-hard-drive-lots') assert.ok(html.includes('href="/guides/100tb-nas"'))
   if (guides.includes(page)) {
    assert.ok(bodies.get('/').includes('href="' + page + '"'))
    assert.match(html, /Illustrative USD prices/)
